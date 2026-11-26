@@ -26,6 +26,10 @@ everyone gets stuck on something the first time.
 The tasks (**Task 1**: 1A, 1B; **Task 2**: 2A, 2B) appear in the portal's list as they open.
 There is nothing to accept or register for here: just open a task and start coding.
 
+> **You will need a GitHub personal access token.** It is the key the portal uses to talk to your
+> team's repository, and you make it yourself on GitHub in **section 4** (about 3 minutes, with a
+> direct link). Do sections 3 and 4 before you try `git login`.
+
 What you will do on this page:
 
 | Step | What | Who | How often |
@@ -175,6 +179,10 @@ on purpose: clone the repository into the linked folder, and every save lands on
 The repository is private, so the portal must prove to GitHub that it is you. It does this with a
 **personal access token**: a long secret text that works like a password, but only for your team's
 repository. **Each team member makes their own.**
+
+**Shortcut:** sign in to GitHub, then open
+<https://github.com/settings/personal-access-tokens/new> and go straight to step 4. Or follow
+steps 1 to 3:
 
 1. On <https://github.com>, click **your profile picture** (top right) → **Settings**.
 2. In the menu on the left, at the very bottom: **Developer settings**.

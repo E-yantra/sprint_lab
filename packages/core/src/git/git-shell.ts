@@ -222,6 +222,7 @@ export class GitShell {
 
   private async login(io: TerminalIO): Promise<number> {
     if (!io.ask) throw new Fail('This terminal cannot ask for a token.');
+    io.out('No token yet? On GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens (Start here, section 4).');
     const token = (await io.ask('Paste your GitHub personal access token (it is not shown): ', true))?.trim();
     if (!token) {
       io.err('No token: nothing changed.');
