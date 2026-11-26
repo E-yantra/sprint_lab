@@ -674,6 +674,9 @@ async function openExercise(load: (onProgress: OnProgress) => Promise<LoadedExer
     // A board's floor (the line image its sensors read) is decoded before the scene replaces the old one.
     let nextFloor: Floor | null = null;
     const fwConfig = exercise.parsed.manifest.firmware;
+    // A Spark page: a C exercise, or a page about one (Start here, the task overviews) that shows the
+    // Spark but has no sketch. These show BUILD OUTPUT, not the ROS terminal, and the world waits.
+    const sparkPage = Boolean(fwConfig) || Object.values(exercise.parsed.manifest.files).some((f) => f.includes('/robots/spark/'));
     if (fwConfig?.board === 'spark') nextFloor = await loadFloor(exercise);
     if (!loads.isCurrent(token)) {
       await nextBrain?.release();
@@ -764,8 +767,8 @@ async function openExercise(load: (onProgress: OnProgress) => Promise<LoadedExer
       input: manifest.controls.input,
       keys: hand.keys,
     });
-    // A C exercise's world waits: the simulation starts when Build & Run starts the program.
-    if (fwConfig) sim.pause();
+    // A Spark page's world waits: the simulation starts when Build & Run starts the program.
+    if (sparkPage) sim.pause();
     setPausedUi(sim.paused);
     readouts.show({ bodies: sim.freeBodies, sensors: sim.sensors, units: manifest.controls.units });
     readouts.update(sim, true);
@@ -773,7 +776,7 @@ async function openExercise(load: (onProgress: OnProgress) => Promise<LoadedExer
     editors.setLocked(Boolean(fwConfig?.submission)); // graded tasks: no copy out of the instructions, no paste in
     showWorkbench(exercise, codeKey(), body.trim() ? renderMarkdown(body, exercise.assetUrl) : NO_INSTRUCTIONS);
     // C exercises: BUILD OUTPUT under the editor and the SERIAL MONITOR in place of the controls pane.
-    bottomPanel.setFirmware(Boolean(fwConfig));
+    bottomPanel.setFirmware(sparkPage);
     byId('workbench').classList.toggle('firmware', Boolean(fwConfig));
     if (fwConfig) {
       serialMonitor.clear();
