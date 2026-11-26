@@ -1,0 +1,21 @@
+{
+  "name": "showcase",
+  "description": "the Spark alone on a small plain floor, for close-up views (Start here, overview pages)",
+  "floorSize": [
+    1.0,
+    1.0
+  ],
+  "start": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "floorImage": null,
+  "floorValue": 0.8,
+  "aruco": {
+    "dictionary": "DICT_4X4_50",
+    "id": 4,
+    "size": 0.05,
+    "height": 0.075
+  }
+}

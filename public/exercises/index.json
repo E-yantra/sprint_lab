@@ -1,0 +1,250 @@
+[
+  {
+    "id": "lerobot-so101/01-meet-your-tidy-bot",
+    "title": "Meet Your Tidy-Bot",
+    "theme": "LeRobot SO-101"
+  },
+  {
+    "id": "lerobot-so101/02-helping-hand",
+    "title": "Helping Hand",
+    "theme": "LeRobot SO-101"
+  },
+  {
+    "id": "lerobot-so101/03-where-is-my-hand",
+    "title": "Where Is My Hand?",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/04-reach-for-the-red-block",
+    "title": "Reach for the Red Block",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/05-the-chatterbox",
+    "title": "The Chatterbox",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/06-first-toy-in-the-box",
+    "title": "First Toy in the Box",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/07-ask-the-bot",
+    "title": "Ask the Bot",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/08-bedtime-cleanup",
+    "title": "Bedtime Cleanup",
+    "theme": "LeRobot SO-101",
+    "python": true
+  },
+  {
+    "id": "lerobot-so101/09-room-inspection",
+    "title": "Room Inspection",
+    "theme": "LeRobot SO-101"
+  },
+  {
+    "id": "hola-the-explorer/1a-overhead-camera",
+    "title": "Hola 1A: See the Checkpoint",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "hola-the-explorer/1b-inverse-kinematics",
+    "title": "Hola 1B: Inverse Kinematics",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "hola-the-explorer/1c-shape-tracing",
+    "title": "Hola 1C: PID Shape Tracing",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "hola-the-explorer/2a-three-robots",
+    "title": "Hola 2A: Three Robots, Three Goals",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "hola-the-explorer/2b-obstacle-planning",
+    "title": "Hola 2B: Mind the Obstacles",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "hola-the-explorer/2c-coordinated-planning",
+    "title": "Hola 2C: Move as a Team",
+    "theme": "Hola the Explorer",
+    "python": true
+  },
+  {
+    "id": "khoj-o-drone/1b-altitude-hold",
+    "title": "Khojo 1B: Altitude Hold",
+    "theme": "Khoj-o-Drone"
+  },
+  {
+    "id": "khoj-o-drone/1c-position-hold",
+    "title": "Khojo 1C: Position Hold",
+    "theme": "Khoj-o-Drone"
+  },
+  {
+    "id": "khoj-o-drone/2a-fly-to-setpoint",
+    "title": "Khojo 2A: Fly to a Setpoint",
+    "theme": "Khoj-o-Drone"
+  },
+  {
+    "id": "khoj-o-drone/2b-waypoint-actions",
+    "title": "Khojo 2B: Waypoints over Actions",
+    "theme": "Khoj-o-Drone"
+  },
+  {
+    "id": "khoj-o-drone/2c-survivor-navigation",
+    "title": "Khojo 2C: Find Survivors, Then Fly",
+    "theme": "Khoj-o-Drone"
+  },
+  {
+    "id": "pacbot/1b-wall-following",
+    "title": "PacBot 1B: Wall Following",
+    "theme": "PacBot",
+    "python": true
+  },
+  {
+    "id": "pacbot/2a-maze-navigation",
+    "title": "PacBot 2A: Maze Navigation",
+    "theme": "PacBot",
+    "python": true
+  },
+  {
+    "id": "pacbot/2b-pellet-hunt",
+    "title": "PacBot 2B: Pellet Hunt",
+    "theme": "PacBot",
+    "python": true
+  },
+  {
+    "id": "microduck/01-microduck",
+    "title": "Microduck",
+    "theme": "Microduck"
+  },
+  {
+    "id": "forest-airport/01-taxi-drive",
+    "title": "Forest Airport 1: Taxi Drive",
+    "theme": "Forest Airport"
+  },
+  {
+    "id": "forest-airport/02-baggage-arm",
+    "title": "Forest Airport 2: Baggage Arm",
+    "theme": "Forest Airport"
+  },
+  {
+    "id": "forest-airport/03-inspection-drone",
+    "title": "Forest Airport 3: Inspection Drone",
+    "theme": "Forest Airport"
+  },
+  {
+    "id": "alphabot2/00-hello-alphabot",
+    "title": "Hello AlphaBot2",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/01-motors",
+    "title": "Lab 1: Motors (Arduino API)",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/02-motors-bare-metal",
+    "title": "Lab 2: Motors, bare metal",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/03-line-sensors-registers",
+    "title": "Lab 3: Reading the line sensors by hand",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/04-line-follower",
+    "title": "Lab 4: Line follower",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/05-ultrasonic-avoid",
+    "title": "Lab 5: Ultrasonic obstacle avoidance",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/06-ir-obstacle-avoid",
+    "title": "Lab 6: IR obstacle avoidance over I2C",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/07-ir-remote",
+    "title": "Lab 7: IR remote control",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/08-user-interface",
+    "title": "Lab 8: User interface",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/09-timers-interrupts",
+    "title": "Lab 9: Timers and interrupts",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/10-twi-registers",
+    "title": "Lab 10: I2C master with TWI registers",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/11-uart-registers",
+    "title": "Lab 11: Interrupt-driven UART",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/12-maze-solver",
+    "title": "Lab 12: Maze solver",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  },
+  {
+    "id": "alphabot2/13-figure-of-eight",
+    "title": "Task A: Figure of eight",
+    "theme": "AlphaBot2 (Embedded C)",
+    "firmware": true,
+    "book": "alphabot2/book/SUMMARY.md"
+  }
+]

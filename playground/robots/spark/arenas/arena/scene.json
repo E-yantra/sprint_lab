@@ -1,0 +1,15 @@
+{
+  "name": "arena",
+  "description": "walled arena with movable obstacles (IR / ultrasonic)",
+  "floorSize": [
+    2.0,
+    2.0
+  ],
+  "start": [
+    -0.6,
+    -0.6,
+    0.7853981633974483
+  ],
+  "floorImage": null,
+  "floorValue": 0.7799999713897705
+}

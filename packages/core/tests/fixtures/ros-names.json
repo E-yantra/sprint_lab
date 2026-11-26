@@ -1,0 +1,16 @@
+[
+  { "name": "chatter", "ns": "/", "node": "talker", "expect": "/chatter" },
+  { "name": "chatter", "ns": "/robot", "node": "talker", "expect": "/robot/chatter" },
+  { "name": "/chatter", "ns": "/robot", "node": "talker", "expect": "/chatter" },
+  { "name": "~/state", "ns": "/", "node": "talker", "expect": "/talker/state" },
+  { "name": "~/state", "ns": "/robot", "node": "talker", "expect": "/robot/talker/state" },
+  { "name": "~", "ns": "/robot", "node": "talker", "expect": "/robot/talker" },
+  { "name": "arm/joint_states", "ns": "robot", "node": "n", "expect": "/robot/arm/joint_states" },
+  { "name": "x/_action/send_goal", "ns": "/", "node": "n", "expect": "/x/_action/send_goal" },
+  { "name": "", "ns": "/", "node": "n", "error": true },
+  { "name": "a//b", "ns": "/", "node": "n", "error": true },
+  { "name": "a/", "ns": "/", "node": "n", "error": true },
+  { "name": "1abc", "ns": "/", "node": "n", "error": true },
+  { "name": "has space", "ns": "/", "node": "n", "error": true },
+  { "name": "~x", "ns": "/", "node": "n", "error": true }
+]

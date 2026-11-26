@@ -1,0 +1,15 @@
+{
+  "name": "maze",
+  "description": "line maze with dead ends, goal = black square",
+  "floorSize": [
+    2.0,
+    2.0
+  ],
+  "start": [
+    -0.75,
+    -0.87,
+    1.5707963267948966
+  ],
+  "floorImage": "floor.png",
+  "floorValue": 0.8795774579048157
+}

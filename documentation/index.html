@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>e-Yugma Playground — Project Documentation</title>
+<style>
+  :root {
+    --ink: #1c2330; --muted: #5a6472; --line: #d9dee6; --bg: #f7f8fa;
+    --accent: #0b5cad; --ok: #1a7f37; --warn: #9a6700; --stop: #b35900;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.doc { border-bottom: 3px solid var(--accent); padding: 28px 0 14px; margin-bottom: 8px; }
+  header.doc h1 { margin: 0 0 4px; font-size: 26px; }
+  header.doc p.sub { margin: 0; color: var(--muted); }
+  h2 { font-size: 20px; margin: 40px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { max-width: 76ch; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; font-size: 14.5px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2f7; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #eef1f5; padding: 1px 5px; border-radius: 3px; }
+  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .b-open { background: #fff3cd; color: var(--warn); }
+  .b-done { background: #d1f0d9; color: var(--ok); }
+  .b-hold { background: #fde8d7; color: var(--stop); }
+  .decision { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 12px 16px; margin: 14px 0; }
+  .decision h3 { margin-top: 4px; }
+  .note { background: #eef4fb; border: 1px solid #c6dcf5; border-radius: 4px; padding: 10px 14px; margin: 12px 0; }
+  .warnbox { background: #fff8e6; border: 1px solid #eedc9a; border-radius: 4px; padding: 10px 14px; margin: 12px 0; }
+  footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  @media print { body { background: #fff; } nav.toc { columns: 2; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="doc">
+  <h1>e-Yugma Playground — Project Documentation</h1>
+  <p class="sub">e-Yantra · physical-ai-sim-lab · revision 2026-10-18, second · branch <code>docs/project-documentation</code></p>
+</header>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#purpose">Purpose and scope</a></li>
+    <li><a href="#standard">How to read this document</a></li>
+    <li><a href="#overview">Product overview</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#model">The exercise model</a></li>
+    <li><a href="#inventory">Inventory: themes and exercises</a></li>
+    <li><a href="#quality">Verification and quality</a></li>
+    <li><a href="#constraints">Constraints and known limitations</a></li>
+    <li><a href="#metrics">Metrics for decisions</a></li>
+    <li><a href="#decisions">Roadmap decision points</a></li>
+    <li><a href="#log">Decision log</a></li>
+    <li><a href="#appendix">Appendix A: writing standard</a></li>
+  </ol>
+</nav>
+
+<h2 id="purpose">1. Purpose and scope</h2>
+<p>This document describes the e-Yugma Playground project. It gives the team the facts they
+need to plan the next phase. Each roadmap decision shows the context, the options, the
+trade-offs, and a recommendation. The team can accept, change, or reject each recommendation.</p>
+<p>The scope is the browser simulator and its exercise library. The upstream theme
+repositories are out of scope, except where this project consumes their releases.</p>
+
+<h2 id="standard">2. How to read this document</h2>
+<p>The text follows ASD-STE100 Simplified Technical English with about 80&nbsp;percent
+compliance. Sentences are short. The voice is active. The tense is present. One instruction
+appears in one sentence. Technical names such as MuJoCo, Pyodide and MQTT stay as they are.
+Appendix A lists the rules that we applied and the places where we did not apply them.</p>
+
+<h2 id="overview">3. Product overview</h2>
+<p>e-Yugma Playground runs MuJoCo physics in the browser. A participant opens one page and
+starts work. Nothing installs on the laptop. The physics engine runs as WebAssembly. The
+renderer draws through WebGL with three.js. Python runs in the page through Pyodide. ROS 2
+nodes run on the same in-page runtime. An MQTT broker also runs in the page. A planned
+bridge layer lets each exercise declare how code connects to its simulation, with the app
+supplying the connection from a catalogue of standard parts (section 4.7; on the
+<code>task3</code> branch, not yet on <code>dev</code>).</p>
+<p>The product serves e-Yantra competition themes. Each theme contributes exercises. An
+exercise bundles three things: the task instructions, the participant starter code from the
+public repository, and the MuJoCo world of the task.</p>
+<table>
+  <tr><th>Fact</th><th>Value</th></tr>
+  <tr><td>Product name</td><td>e-Yugma Playground (renamed from "e-Yugma OS" on 2026-10-18)</td></tr>
+  <tr><td>Repository</td><td><code>physical-ai-sim-lab</code></td></tr>
+  <tr><td>Engine</td><td><code>@mujoco/mujoco</code> 3.14.0 (pinned), official WebAssembly build</td></tr>
+  <tr><td>Renderer</td><td>three.js 0.186.1</td></tr>
+  <tr><td>Python runtime</td><td>Pyodide 314.0.7 in a web worker; ships <code>rclpy</code>, <code>paho-mqtt</code> 2.1</td></tr>
+  <tr><td>Exercises</td><td>23, in four themes</td></tr>
+  <tr><td>Tests</td><td>805 tests in 81 files, plus Playwright end-to-end suites</td></tr>
+  <tr><td>Deploy</td><td>GitHub Pages from the default branch; LAN fallback on port 8080</td></tr>
+</table>
+
+<h2 id="architecture">4. Architecture</h2>
+<p>The app is a static site. The server sends files; the browser does the work. This section
+describes the implementation: the runtime layers, the module map, and the data flow through
+a frame.</p>
+
+<h3>4.1 Runtime layers</h3>
+<p>Three layers run at the same time. The main thread runs the interface, the physics and
+the renderer. A module web worker runs the participant's Python. A service worker keeps the
+offline cache and adds the page isolation headers. The two workers talk through shared
+memory, not through message copies.</p>
+
+<svg viewBox="0 0 880 340" role="img" aria-label="Runtime layers: main thread, Python worker, service worker" style="max-width:100%;height:auto">
+  <rect x="1" y="1" width="878" height="338" fill="#ffffff" stroke="#d9dee6"/>
+  <text x="16" y="26" font-size="13" font-weight="600" fill="#1c2330">Browser tab (one page)</text>
+  <rect x="16" y="40" width="500" height="224" fill="#f2f6fb" stroke="#0b5cad"/>
+  <text x="28" y="60" font-size="12.5" font-weight="600" fill="#0b5cad">Main thread</text>
+  <rect x="28" y="70" width="476" height="30" fill="#ffffff" stroke="#c6dcf5"/>
+  <text x="38" y="89" font-size="12" fill="#1c2330">UI: Explorer, editor, terminal, readouts, pop-outs</text>
+  <rect x="28" y="108" width="476" height="30" fill="#ffffff" stroke="#c6dcf5"/>
+  <text x="38" y="127" font-size="12" fill="#1c2330">FrameLoop: requestAnimationFrame of the window with the 3D view</text>
+  <rect x="28" y="146" width="476" height="30" fill="#ffffff" stroke="#c6dcf5"/>
+  <text x="38" y="165" font-size="12" fill="#1c2330">Sim: MuJoCo 3.14 WebAssembly (physics, sensors, actuators)</text>
+  <rect x="28" y="184" width="476" height="30" fill="#ffffff" stroke="#c6dcf5"/>
+  <text x="38" y="203" font-size="12" fill="#1c2330">GeomMirror + Viewer: three.js scene, cameras, floor grid</text>
+  <rect x="28" y="222" width="476" height="30" fill="#ffffff" stroke="#c6dcf5"/>
+  <text x="38" y="241" font-size="12" fill="#1c2330">ROS 2 graph + controllers + ros2 CLI; MQTT broker + mosquitto CLI</text>
+  <rect x="548" y="40" width="316" height="224" fill="#f7fbf2" stroke="#1a7f37"/>
+  <text x="560" y="60" font-size="12.5" font-weight="600" fill="#1a7f37">Python worker (module worker)</text>
+  <rect x="560" y="70" width="292" height="30" fill="#ffffff" stroke="#cfe8cc"/>
+  <text x="570" y="89" font-size="12" fill="#1c2330">Pyodide 314.0.7: CPython in WebAssembly</text>
+  <rect x="560" y="108" width="292" height="30" fill="#ffffff" stroke="#cfe8cc"/>
+  <text x="570" y="127" font-size="12" fill="#1c2330">Participant program: rclpy, paho-mqtt</text>
+  <rect x="560" y="146" width="292" height="30" fill="#ffffff" stroke="#cfe8cc"/>
+  <text x="570" y="165" font-size="12" fill="#1c2330">_simlab bridge module: send, poll, sim_time</text>
+  <rect x="560" y="184" width="292" height="30" fill="#ffffff" stroke="#cfe8cc"/>
+  <text x="570" y="203" font-size="12" fill="#1c2330">Stop: KeyboardInterrupt, then terminate</text>
+  <line x1="516" y1="120" x2="548" y2="120" stroke="#0b5cad" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="548" y1="170" x2="516" y2="170" stroke="#1a7f37" stroke-width="2" marker-end="url(#arr2)"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0b5cad"/></marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1a7f37"/></marker>
+  </defs>
+  <rect x="16" y="276" width="848" height="48" fill="#fff8e6" stroke="#eedc9a"/>
+  <text x="28" y="296" font-size="12" fill="#1c2330">Service worker (sw.js): offline cache simlab-&lt;version&gt;, network-first with a 3 s fallback.</text>
+  <text x="28" y="314" font-size="12" fill="#1c2330">Adds Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy to every response, so Python gets SharedArrayBuffer.</text>
+</svg>
+<p class="note">Left arrow, green: bridge operations from Python (publish, service call,
+respond, MQTT). Right arrow, blue: the inbox, a 4&nbsp;MB SharedArrayBuffer ring buffer that
+carries graph traffic and the sim time to Python (section 4.6).</p>
+
+<h3>4.2 Module map</h3>
+<table>
+  <tr><th>Component</th><th>What it does</th><th>Source</th></tr>
+  <tr><td>Engine bridge</td><td>Loads the MuJoCo WebAssembly module. Writes scene files to a virtual file system. Compiles each scene and steps the physics.</td><td><code>src/engine/</code></td></tr>
+  <tr><td>Renderer</td><td>Mirrors MuJoCo geoms into three.js meshes. Draws lights, cameras, shadows and the floor grid.</td><td><code>src/render/</code></td></tr>
+  <tr><td>Exercise loader</td><td>Reads <code>exercise.md</code>, resolves file lists and folder listings, fetches gzip variants, and builds the file map.</td><td><code>src/exercise/</code></td></tr>
+  <tr><td>Python host</td><td>Starts Pyodide in a worker. Runs participant code. Keeps the terminal and the simulation in step.</td><td><code>src/python/</code></td></tr>
+  <tr><td>Bridge layer</td><td>Connects code to the simulation from an exercise's <code>connect:</code> declaration. Supplies a catalogue of blocks: state out, commands in, requests. On the <code>task3</code> branch only, not yet merged.</td><td><code>src/bridge/</code></td></tr>
+  <tr><td>ROS 2 layer</td><td>Implements topics, services, actions, parameters, the clock and a <code>ros2</code>-style command line with <code>run</code>.</td><td><code>src/ros/</code></td></tr>
+  <tr><td>MQTT layer</td><td>Runs an in-page broker with wildcards and retained messages. Bridges <code>paho-mqtt</code> traffic. Serves <code>mosquitto_sub</code> and <code>mosquitto_pub</code> in the terminal.</td><td><code>src/mqtt/</code></td></tr>
+  <tr><td>Manual control</td><td>Drives robots from the keyboard or a game pad. Covers two-wheel, omni-wheel and quadcopter kinematics.</td><td><code>src/pad/</code></td></tr>
+  <tr><td>Interface</td><td>Explorer with theme groups, code editor, terminal, readouts, pop-out windows, progress and error panels.</td><td><code>src/ui/</code>, <code>index.html</code></td></tr>
+  <tr><td>Offline cache</td><td>A service worker keeps every app file on the laptop after the first visit.</td><td><code>src/offline.ts</code>, <code>public/sw.js</code></td></tr>
+</table>
+
+<h3>4.3 Engine bridge and the step loop</h3>
+<p><code>compileScene</code> in <code>src/engine/mujoco.ts</code> compiles an exercise. It
+writes every loaded file into a fresh Emscripten file-system folder, calls
+<code>MjModel.from_xml_path</code> on the scene, and deletes the folder. Relative paths in
+the scene, such as <code>meshdir</code>, textures and includes, resolve inside that folder.
+This is why an exercise can mount a robot from another directory and use
+<code>../</code> paths inside its assets.</p>
+<p>The <code>Sim</code> class in <code>src/engine/sim.ts</code> wraps the compiled model and
+data. At load it indexes the joints, the actuators with their control ranges, the sensors,
+the free bodies and the cameras. It knows nothing about three.js or the DOM, so tests drive
+it directly.</p>
+<p><code>advance(wallDt, budgetMs)</code> steps the physics toward wall-clock time with a
+lag accumulator. Three rules keep the page alive:</p>
+<ul>
+  <li>One frame simulates at most 0.1&nbsp;s of wall clock. A hidden tab cannot cause a jump.</li>
+  <li>After a 10&nbsp;ms budget the loop drops the backlog. A slow laptop gets a slower
+  simulation, not a frozen tab.</li>
+  <li>If MuJoCo resets the data because of NaN or huge values, the simulation time falls
+  behind the schedule. <code>Sim</code> detects this, pauses, and fires the unstable
+  listeners. The interface shows a reset button.</li>
+</ul>
+<p>Before-step listeners run at the physics rate. Controllers that need every step, such as
+the drone attitude hold, register there. After-step listeners run after each step; bridge
+blocks publish their state there. <code>Sim</code> also counts the steps since the last
+reset, gives the timestep, reads one actuator's control with <code>ctrlOf</code>, and
+returns a body's origin, centre of mass and yaw with <code>bodyFrame</code>. The bridge
+blocks use these every step, so they do not build maps.</p>
+
+<h3>4.4 The frame sequence</h3>
+<p>One <code>FrameLoop</code> drives each frame on the requestAnimationFrame of whichever
+window shows the 3D view. A popped-out view drives its own frames, because browsers pause
+animation frames in hidden windows. Each frame runs this sequence in
+<code>src/main.ts</code>:</p>
+<ol>
+  <li>Apply manual control: the pad intent becomes actuator controls.</li>
+  <li><code>sim.advance(dt)</code> steps the physics.</li>
+  <li><code>simRos.tick()</code> runs the bridge: the declared blocks and the controllers they wrap.</li>
+  <li><code>runtime.tick(sim.time)</code> shares the sim time with Python.</li>
+  <li>While Python runs, the joint panel shows the controls that Python set.</li>
+  <li><code>mirror.sync(data)</code> moves the three.js meshes to the new state.</li>
+  <li>The camera mirror and the follow target update.</li>
+  <li>The joint panel and the readouts refresh.</li>
+  <li>The viewer renders.</li>
+</ol>
+
+<h3>4.5 Renderer</h3>
+<p>The three.js scene is z-up like MuJoCo, so positions, rotation matrices and mesh vertices
+carry over unchanged. <code>GeomMirror</code> in <code>src/render/geoms.ts</code> builds one
+three.js mesh per visible geom and updates its pose each frame from
+<code>mjData</code>. Geom groups 0 to 2 are visible; group 3 holds collision copies, which
+the Hola arena uses for contacts. Textured materials draw only on meshes that carry texture
+coordinates, such as the Hola arena atlas. The scene's MuJoCo cameras work as full views or
+as a corner inset, and the orbit camera can follow a moving body. The floor grid comes from
+the exercise's <code>grid</code> setting; its lines are plain line segments just above the
+floor plane.</p>
+
+<h3>4.6 Python runtime and the bridge</h3>
+<p><code>src/python/worker-core.ts</code> boots Pyodide in the worker and installs a small
+<code>_simlab</code> module with three functions: <code>send</code>, <code>poll</code> and
+<code>sim_time</code>. The same file runs under Node for the test suite, so it uses only
+erasable TypeScript.</p>
+<p>The page and the worker share a 4&nbsp;MB <code>SharedArrayBuffer</code> ring buffer,
+built in <code>src/python/inbox.ts</code>. The header holds a sequence number, the read and
+write cursors, and the sim time as a float64. The page writes JSON events; the worker blocks
+in <code>Atomics.wait</code> on the sequence number. This is why Python needs a
+cross-origin-isolated page: <code>SharedArrayBuffer</code> is not available otherwise.</p>
+<p>Python calls the graph through bridge operations. Each operation is one JSON record:
+<code>call</code> a host function, <code>publish</code> to a topic, <code>request</code> or
+<code>respond</code> on a service, <code>log</code>, and the five MQTT operations. The host
+in <code>src/python/host.ts</code> carries them out on the page side and pushes graph
+traffic back through the inbox. Python nodes join the graph with the owner
+<code>python</code>, so the <code>ros2</code> terminal lists them like any other node.</p>
+<p>Stop has two stages. The runtime raises <code>KeyboardInterrupt</code> through a signal
+and flushes buffered output every 100&nbsp;ms, so prints appear even inside a busy loop.
+After a grace period it terminates the worker and starts a fresh one.</p>
+
+<h3>4.7 The bridge layer (planned)</h3>
+<p><strong>Status:</strong> phase 1a is built and tested on the <code>task3</code> branch. It
+is not on <code>dev</code> or the live site yet: there, <code>src/bridge/</code> does not
+exist and <code>exercise.md</code> rejects a <code>connect:</code> key. This section
+describes the design.</p>
+<p>On the desktop, each theme shipped its own bridge between MuJoCo and the participant's
+code: Hola had <code>bridge_node.cpp</code> and <code>camera_node.cpp</code>, PacBot had one
+C++ launcher per task, Khoj-o-Drone had <code>mujoco_bridge.cpp</code>. Most of what these
+programs do is the same few things with different names, frames and rates. The bridge layer
+turns that common work into a catalogue, and lets each exercise declare its connection
+instead of shipping app code.</p>
+<p>The declaration lives in a new <code>connect:</code> key in <code>exercise.md</code>. It
+can hold the settings inline or name a YAML file. A theme folder keeps one shared file, for
+example <code>hola.connect.yaml</code>, and each task adds or removes what differs. The
+parser merges the included files with the inline additions and checks every key, with line
+numbers in the errors like the rest of <code>exercise.md</code>.</p>
+<p>A declaration names four things:</p>
+<ul>
+  <li><code>node</code>: the ROS node name the theme's bridge uses, for example Hola's
+  <code>mujoco_robot_interface</code>.</li>
+  <li><code>frames</code>: named transforms from MuJoCo's world into a theme's coordinates.
+  Hola's arena frame puts the origin at the top-left corner, x right, y down, and yaw
+  clockwise.</li>
+  <li><code>robots</code>: a body-name pattern that finds the robots in the scene. The
+  <code>per_robot</code> blocks are stamped once per robot, with <code>{prefix}</code>,
+  <code>{ns}</code> and <code>{label}</code> filled in.</li>
+  <li><code>blocks</code>: the simulator-side capabilities, each bound to a transport
+  endpoint.</li>
+</ul>
+<p>The catalogue in <code>src/bridge/blocks/</code> holds the phase-1a blocks:
+<code>sim_services</code>, <code>joint_states</code> and <code>controllers</code> (the
+former built-in wiring), <code>odometry</code> and <code>pose</code> (state out),
+<code>actuators</code> (commands in, with slew limiting and a sim-time watchdog that zeroes
+the wheels after 0.5&nbsp;s of silence), and <code>pixel_to_world</code>,
+<code>choice</code> and <code>sequence</code> (requests and test drivers with the themes'
+exact replies). Each block implements the same interface: <code>beforeStep</code> commands
+the actuators, <code>afterStep</code> publishes state, <code>frame</code> runs the
+controllers, and <code>reset</code>, <code>release</code> and <code>dispose</code> handle
+the lifecycle.</p>
+<p>The runtime in <code>src/bridge/runtime.ts</code> builds the blocks for one
+<code>Sim</code> and drives them. Everything it adds to the graph is owned by
+<code>sim</code>, so a failed build or a dispose leaves nothing behind. A block that throws
+while it runs is switched off and reported, and the rest of the simulation continues. When
+a program stops driving, the actuators block hands the controls back to the manual pad.</p>
+<p>Timing uses simulation time everywhere. Blocks run inside the physics loop, so their
+rates are counted in physics steps: <code>every: 10</code> at a 0.002&nbsp;s timestep is
+50&nbsp;Hz. A slow laptop gives a slower but correct run, never missed messages or a wrong
+score.</p>
+<p>The Hola tasks 1A to 2C declare their original theme interface this way, and conformance
+tests run the official starters against the declarations and check the exact names, types,
+frames and rates. Later phases add sensor, encoder, camera and rules blocks, MQTT
+bindings, task scripts and practice graders, per the design spec in
+<code>docs/superpowers/specs/</code>.</p>
+
+<h3>4.8 ROS 2 layer</h3>
+<p>The graph in <code>src/ros/graph.ts</code> holds the nodes, topics and services with
+their QoS: history and depth, reliable or best-effort, volatile or transient-local. Every
+publish and every service call is checked and completed against the interface definitions,
+so a wrong type fails at the call site. <code>npm run index</code> generates the TypeScript
+interfaces from <code>docs/ros-interfaces.yaml</code>; the current pack carries 306
+messages, 39 services and 9 actions.</p>
+<p>Actions in <code>src/ros/actions.ts</code> follow the rcl wire protocol: three services
+(<code>send_goal</code>, <code>cancel_goal</code>, <code>get_result</code>) and two topics
+(<code>feedback</code>, <code>status</code>). Either side of an action can be TypeScript or
+Python, because both speak the same protocol.</p>
+<p>The simulated controllers live in <code>src/ros/controllers/</code>: a joint-state
+broadcaster, a joint-trajectory controller that follows
+<code>control_msgs/action/FollowJointTrajectory</code> and drives the position servos only
+while a trajectory runs, a parallel gripper, and the simulation services. The
+<code>ros2</code> terminal in <code>src/ros/cli/</code> runs against one hidden CLI node and
+supports command completion. On the <code>task3</code> branch, the bridge also wraps the
+controllers as blocks (an exercise without a <code>connect:</code> declaration gets the same
+wiring), and <code>ros2 run &lt;package&gt; &lt;executable&gt;</code> starts a program the
+bridge registered, such as Hola 1C's <code>shape_service</code>.</p>
+
+<h3>4.9 MQTT layer</h3>
+<p>The broker in <code>src/mqtt/broker.ts</code> copies the mosquitto behaviour that the
+PacBot theme needs: clients with ids, and a second client with the same id takes over;
+subscriptions with <code>+</code> and <code>#</code> wildcards; one retained message per
+topic; delivery in publish order. Nothing can be lost in memory, so every message is
+delivered reliably; the requested QoS is recorded and reported. The page components, the
+Python <code>paho-mqtt</code> 2.1 client and the terminal's
+<code>mosquitto_sub</code> and <code>mosquitto_pub</code> share this one broker. The
+terminal accepts <code>-h</code> and <code>-p</code> and ignores them, because there is no
+second host.</p>
+
+<h3>4.10 Manual control</h3>
+<p><code>src/pad/kinematics.ts</code> turns a driver intent, with forward, strafe and turn
+each in -1 to 1, into per-wheel speeds. Each wheel is declared with its position, its axis
+and its gear in the robot's frame. A turn uses a fixed share of the wheel speed, 0.3 by
+default, because small robots spin several times a second at full wheel speed. The
+quadcopter gets a motor mix and an attitude hold, which makes it flyable by hand.</p>
+
+<h3>4.11 Session lifecycle</h3>
+<p>The <code>Session</code> class in <code>src/session.ts</code> holds the running exercise.
+It compiles and checks the new exercise before it disposes the old one, so a broken drop
+never leaves the page empty. On the <code>task3</code> branch, the check also includes a
+<code>verify</code> step that builds the bridge on the new <code>Sim</code> before the old one
+goes, so a broken <code>connect:</code> declaration is caught before the switch. One
+exception exists: when there is not enough memory for both
+models, the old exercise goes first. The MuJoCo heap is 2&nbsp;GB, and some scenes ask for a
+512&nbsp;MB arena each.</p>
+
+<h3>4.12 Offline cache and page isolation</h3>
+<p>The service worker in <code>public/sw.js</code> keeps a cache named
+<code>simlab-&lt;version&gt;</code>. Pages are fetched online first, with a 3&nbsp;second
+fallback to the cache, so new deploys arrive when there is a connection. Each deploy gets
+its own cache, and activation deletes the old ones. The warm-up path in
+<code>src/offline.ts</code> loads each exercise through a recording fetch and stores every
+URL it used, so the cache covers exactly the files the exercises need.</p>
+<p>Every response from the worker carries
+<code>Cross-Origin-Opener-Policy: same-origin</code> and
+<code>Cross-Origin-Embedder-Policy: require-corp</code>. GitHub Pages cannot send these
+headers, so the worker adds them and the page reloads once to pick them up. A guard allows
+at most one such reload per minute, so a broken setup cannot loop. Without a secure,
+isolated context the simulator still works; only Python is unavailable, and the interface
+says so.</p>
+
+<h2 id="model">5. The exercise model</h2>
+<p>An exercise is a folder under <code>public/exercises/</code>. The folder name is the
+exercise id. The Explorer lists every folder automatically. A theme folder holds a
+<code>theme.yaml</code> and its exercise folders.</p>
+<p>The <code>exercise.md</code> front matter declares the exercise. These are the main keys.</p>
+<table>
+  <tr><th>Key</th><th>Purpose</th></tr>
+  <tr><td><code>title</code></td><td>The name in the Explorer and the page title.</td></tr>
+  <tr><td><code>scene</code></td><td>The MuJoCo XML file of the task world.</td></tr>
+  <tr><td><code>files</code></td><td>Extra files and folders. Folder entries read a <code>files.json</code> listing and download gzip variants.</td></tr>
+  <tr><td><code>controls</code></td><td>Joint units, labels and hidden sliders.</td></tr>
+  <tr><td><code>initial</code></td><td>Joint values at load.</td></tr>
+  <tr><td><code>camera</code></td><td>Position, target, follow and inset cameras.</td></tr>
+  <tr><td><code>grid</code></td><td>A floor grid on the scene's own cells, for example a maze. <code>false</code> hides the grid.</td></tr>
+  <tr><td><code>connect</code></td><td>How code connects to the simulation: shared files to include, plus inline blocks, frames and robots (section 4.7). <code>task3</code> branch only; rejected on <code>dev</code>.</td></tr>
+  <tr><td><code>ros</code></td><td>ROS 2 topics, services and actions of the exercise.</td></tr>
+  <tr><td><code>python</code></td><td>The participant starter file and its helper files.</td></tr>
+</table>
+<p>Every theme keeps a <code>PROVENANCE.md</code> file under <code>public/robots/&lt;theme&gt;/</code>.
+It pins the upstream repository, the commit, and every copied file. The command
+<code>npm run index</code> rebuilds the folder listings, the ROS interface code and the
+Python vendor pack. Run it after any change to exercise files.</p>
+
+<h2 id="inventory">6. Inventory: themes and exercises</h2>
+<p>The library holds 23 exercises. The counts below are current as of this revision.</p>
+<table>
+  <tr><th>Theme</th><th>Count</th><th>Exercises</th></tr>
+  <tr><td>LeRobot SO-101</td><td>6</td><td>01-hello-arm, 02-cube-on-table, 03-first-node, 04-services, 05-actions, 06-params-timers</td></tr>
+  <tr><td>Hola the Explorer</td><td>8</td><td>1a-overhead-camera, 1b-inverse-kinematics, 1c-shape-tracing, 2a-three-robots, 2b-obstacle-planning, 2c-coordinated-planning, 3a-payload-transport, 3b-cooperative-transport</td></tr>
+  <tr><td>Khoj-o-Drone</td><td>6</td><td>1b-altitude-hold, 1c-position-hold, 2a-fly-to-setpoint, 2b-waypoint-actions, 2c-survivor-navigation, 3a-priority-rescue</td></tr>
+  <tr><td>PacBot</td><td>3</td><td>1b-wall-following, 2a-maze-navigation, 2b-pellet-hunt</td></tr>
+</table>
+<p>Each exercise uses the official public starter code of its task where the theme publishes
+one. The PacBot maze scenes are generated from the official layouts in the public repository.
+The PacBot robot is a local stand-in, because the official model ships only inside the
+encrypted theme launcher.</p>
+
+<h2 id="quality">7. Verification and quality</h2>
+<p>Three test layers run with <code>npm test</code>. A fourth layer runs with
+<code>npm run test:e2e</code>.</p>
+<table>
+  <tr><th>Layer</th><th>What it checks</th><th>Location</th></tr>
+  <tr><td>Unit</td><td>Loader, manifest, renderer, engine, bridge, ROS and MQTT modules in isolation.</td><td><code>tests/unit/</code></td></tr>
+  <tr><td>Exercise</td><td>Every exercise compiles in the real engine, holds its pose under gravity for two seconds, and stays finite. On the <code>task3</code> branch, Hola tasks also declare their <code>connect:</code> interface.</td><td><code>tests/exercises/</code></td></tr>
+  <tr><td>Python</td><td>Participant code runs in Pyodide; ROS and MQTT behaviour matches the terminal. Conformance tests run the official Hola starters against the declared blocks and check names, types, frames and rates.</td><td><code>tests/python/</code></td></tr>
+  <tr><td>End to end</td><td>Browser flows with Playwright: open, edit, run, pop-outs, camera, MQTT.</td><td><code>tests/e2e/</code></td></tr>
+</table>
+<p>The build runs <code>tsc --noEmit</code> and then Vite. The output is a static site in
+<code>dist/</code>. The Pages workflow deploys it without running tests, to save minutes.
+Run the tests locally before a pull request.</p>
+
+<h2 id="constraints">8. Constraints and known limitations</h2>
+<p>These constraints shape every roadmap decision. Read them before section 10.</p>
+<table>
+  <tr><th>ID</th><th>Constraint</th><th>Effect</th></tr>
+  <tr><td>C1</td><td>The simulator runtime is frozen. The theme port adds supporting files only. A runtime change needs a new requirement.</td><td>New themes must fit the current exercise model.</td></tr>
+  <tr><td>C2</td><td>The PacBot robot model and the competition maze ship encrypted in the theme launcher.</td><td>PacBot uses a stand-in robot and public maze layouts.</td></tr>
+  <tr><td>C3</td><td>The Hola task-2 floor graphic is about 12&nbsp;MB.</td><td>It dominates the download of four exercises.</td></tr>
+  <tr><td>C4</td><td>The official evaluation flow runs in the theme launcher. Its MQTT protocol is not embedded here.</td><td>Exercises describe scoring; the launcher grades runs.</td></tr>
+  <tr><td>C5</td><td>Upstream theme repositories change. Provenance files pin the revisions we consume.</td><td>Sync is a manual, recorded step.</td></tr>
+  <tr><td>C6</td><td>The app needs WebGL. The offline cache needs one online visit per deploy.</td><td>Workshops must warm the cache the day before.</td></tr>
+  <tr><td>C7</td><td>Some upstream task documents describe props that the published worlds do not contain.</td><td>Exercises flag the mismatch; they do not invent props.</td></tr>
+</table>
+
+<h2 id="metrics">9. Metrics for decisions</h2>
+<p>These numbers come from the current build. Use them to weigh the decisions in section 10.</p>
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Note</th></tr>
+  <tr><td>Hola task-1 exercise download</td><td>about 4.7&nbsp;MB</td><td>After the arena-only trim of 2026-10-17. Was about 25&nbsp;MB.</td></tr>
+  <tr><td>Hola task-2 and task-3 download</td><td>about 16.7&nbsp;MB</td><td>The 12&nbsp;MB floor graphic is most of it (C3).</td></tr>
+  <tr><td>Typical exercise download</td><td>about 9 to 10&nbsp;MB</td><td>Engine, meshes and listed exercises; the service worker caches it.</td></tr>
+  <tr><td>Test count</td><td>805 in 81 files</td><td>Plus Playwright end-to-end suites.</td></tr>
+  <tr><td>Exercise compile time</td><td>under 3&nbsp;s each</td><td>Checked by a dedicated test.</td></tr>
+  <tr><td>Themes with provenance files</td><td>4 of 4</td><td><code>public/robots/&lt;theme&gt;/PROVENANCE.md</code>.</td></tr>
+</table>
+
+<h2 id="decisions">10. Roadmap decision points</h2>
+<p>Each decision below is open. The status badge shows where it stands. A recommendation is
+an input to the discussion, not the outcome.</p>
+
+<div class="decision">
+  <h3>D1. When do we allow simulator runtime changes? <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> The port policy freezes the runtime (C1). When do we lift the
+  freeze, and through which process?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep the freeze until all four themes ship their full exercise set.</li>
+    <li>Allow runtime changes through a written requirement per change, reviewed like the theme ports.</li>
+    <li>Open the runtime now and review each pull request on its merits.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> The freeze keeps the exercise library stable during the
+  competition cycle. A per-change requirement keeps a paper trail but slows small fixes. An
+  open runtime is fastest and risks regressions in 23 exercises.</p>
+  <p><strong>Recommendation.</strong> Keep the freeze for the cycle. Accept written
+  requirements for defects and for theme needs that supporting files cannot meet.</p>
+</div>
+
+<div class="decision">
+  <h3>D2. PacBot official assets: stand-in or release? <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> The official PacBot robot and maze are encrypted (C2). Do we
+  keep the stand-in, or do we ask for a release of the assets?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep the stand-in robot and the public maze layouts. Note the difference in the exercise.</li>
+    <li>Request the robot model and maze generator from the theme team for the simulator.</li>
+    <li>Rebuild a closer robot from public specifications and photographs.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> The stand-in is honest and cheap, but participants see a
+  different body. A release gives fidelity and needs coordination. A rebuild costs effort and
+  can still be wrong.</p>
+  <p><strong>Recommendation.</strong> Request the assets. The maze layouts already match; the
+  robot body is the only gap.</p>
+</div>
+
+<div class="decision">
+  <h3>D3. Hola task-2 download size. <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> The task-2 floor graphic is 12&nbsp;MB (C3). Do we keep it,
+  re-encode it, or load it on demand?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep it. Fidelity stays exact; four exercises stay heavy.</li>
+    <li>Re-encode to WebP or a lower resolution. Downloads drop; the floor art changes.</li>
+    <li>Split the graphic into tiles and load only what the camera sees. Downloads drop; the loader grows.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> Fidelity matters for a camera-based task. A loader change
+  touches frozen runtime code (C1, D1).</p>
+  <p><strong>Recommendation.</strong> Re-encode first and compare the floor in the overhead
+  view. Keep the original as the reference image in the exercise folder.</p>
+</div>
+
+<div class="decision">
+  <h3>D4. Evaluation integration with the theme launcher. <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> The launcher grades official runs (C4). Do we build a bridge,
+  or do we keep scoring inside the exercises?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep the current state: exercises describe scoring; the launcher grades.</li>
+    <li>Implement the launcher MQTT protocol behind the in-page broker, per theme.</li>
+    <li>Export a run record from the simulator and let the launcher grade the record.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> A protocol bridge couples us to a moving spec. A run record
+  is a small, stable interface. No integration keeps the simulator neutral.</p>
+  <p><strong>Recommendation.</strong> Design the run record first. It is useful even if the
+  launcher never reads it, and it does not need a runtime change.</p>
+  <p><strong>Update, 2026-10-18.</strong> The bridge-layer review decided the approach:
+  every exercise grades itself in the page for practice, fed by bridge taps, with the
+  upstream theme grader run unchanged. Official grading through the launcher is parked
+  (decision log). This decision point stays open until that build lands.</p>
+</div>
+
+<div class="decision">
+  <h3>D5. Theme sync cadence. <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> Upstream repositories move (C5). How often do we sync?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Sync at each competition milestone only.</li>
+    <li>Sync on a fixed schedule, for example every two weeks.</li>
+    <li>Sync on request, when a theme team announces a change.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> Milestone syncs are predictable but can lag by weeks. A
+  schedule costs time every cycle. On-request sync is cheap and depends on announcements.</p>
+  <p><strong>Recommendation.</strong> Sync at milestones, and on request when a theme
+  announces a participant-facing change. The provenance files record every sync.</p>
+</div>
+
+<div class="decision">
+  <h3>D6. Hosting for workshop scale. <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> GitHub Pages serves the main deploy; the venue LAN is the
+  fallback. Is this enough for 100 or more participants?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep both, and keep the cache warm-up rule in the run book.</li>
+    <li>Add a content delivery network in front of Pages.</li>
+    <li>Invest in the LAN path: a second laptop, wired access points, staggered loads.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> A CDN costs money and removes a failure mode. The LAN path
+  is free and needs local logistics. The cache already removes most repeat loads.</p>
+  <p><strong>Recommendation.</strong> Keep both for the next event. Measure the first-load
+  times, then decide on a CDN with data.</p>
+</div>
+
+<div class="decision">
+  <h3>D7. Exercise authoring at scale. <span class="badge b-open">open</span></h3>
+  <p><strong>Question.</strong> New themes will add exercises. Do we keep hand-written
+  folders, or do we add a scaffold tool?</p>
+  <p><strong>Options.</strong></p>
+  <ul>
+    <li>Keep the current flow: copy a folder, edit <code>exercise.md</code>, run <code>npm run index</code>.</li>
+    <li>Add a generator command that stamps a new exercise from a template.</li>
+    <li>Add a validation command that checks a new exercise against the guide before a pull request.</li>
+  </ul>
+  <p><strong>Trade-offs.</strong> A generator saves minutes per exercise and can bake in
+  mistakes. A validator catches mistakes without hiding the files.</p>
+  <p><strong>Recommendation.</strong> Add the validator first. It protects the exercise test
+  layer and needs no runtime change.</p>
+</div>
+
+<h2 id="log">11. Decision log</h2>
+<p>These decisions are made. The list records what we decided and when.</p>
+<table>
+  <tr><th>Date</th><th>Decision</th><th>Reference</th></tr>
+  <tr><td>2026-10-17</td><td>Port policy: the simulator stays unchanged. Theme work adds supporting files only. A simulator change needs a new requirement.</td><td>Project directive</td></tr>
+  <tr><td>2026-10-17</td><td>Exercises use the official public-repo worlds and starters. Provenance files pin the upstream commits.</td><td><code>public/robots/*/PROVENANCE.md</code></td></tr>
+  <tr><td>2026-10-17</td><td>Hola scenes draw the arena only. The sky, sea, outer terrain and their colliders are removed, as the theme's <code>decor:=false</code> does. Unused assets are not vendored.</td><td>Commit <code>7f41dce</code>, re-applied 2026-10-17</td></tr>
+  <tr><td>2026-10-17</td><td>The Hola task-2 floor graphic lives in its own folder. Only the exercises that draw it mount it.</td><td><code>public/robots/hola/textures-task2/</code></td></tr>
+  <tr><td>2026-10-17</td><td>PacBot exercises declare a floor grid on the maze cells. Grid lines match the wall centrelines exactly.</td><td><code>grid</code> key, commit <code>f166762</code></td></tr>
+  <tr><td>2026-10-18</td><td>The product name is e-Yugma Playground.</td><td>Commit <code>2b2e90c</code></td></tr>
+  <tr><td>2026-10-18</td><td>Bridge layer: one declared connection between code and simulation. Simulation time everywhere; one shared declaration per theme folder; a block that throws is switched off and reported.</td><td><code>docs/superpowers/specs/2026-10-18-bridge-layer-design.md</code>, phase 1a on the <code>task3</code> branch</td></tr>
+  <tr><td>2026-10-18</td><td>Grading: self-grading in the page with grader cores fed by bridge taps; the upstream theme grader runs unchanged. Official grading through the launcher is parked.</td><td>Same spec, sections 7a and 7b</td></tr>
+</table>
+
+<h2 id="appendix">Appendix A: writing standard</h2>
+<p>This document follows ASD-STE100 Simplified Technical English with about 80&nbsp;percent
+compliance. The target is clarity for a mixed team, not certification.</p>
+<h3>Rules that we applied</h3>
+<ul>
+  <li>Sentences stay short. Most sentences have 20 words or fewer.</li>
+  <li>The voice is active. The tense is present.</li>
+  <li>One instruction appears in one sentence.</li>
+  <li>Verbs are simple: use, show, run, keep, add, remove, check.</li>
+  <li>Noun stacks are split. Each idea gets its own sentence.</li>
+  <li>Lists show options and steps instead of long sentences.</li>
+</ul>
+<h3>Accepted exceptions</h3>
+<ul>
+  <li>Technical names stay as they are: MuJoCo, Pyodide, three.js, MQTT, WebAssembly, rclpy, Playwright.</li>
+  <li>A few sentences carry numbers or lists of names and pass 20 words. The meaning needs them.</li>
+  <li>Quoted keys such as <code>decor:=false</code> are code, not prose.</li>
+  <li>Some sentences use "needs" or "keeps" with an object, which STE allows only in its approved patterns.</li>
+</ul>
+<p>To raise compliance further, rewrite the exceptions in Appendix A. The technical names
+cannot change. The long sentences can.</p>
+
+<footer>
+  e-Yugma Playground project documentation · generated 2026-10-18 ·
+  branch <code>docs/project-documentation</code> · folder <code>documentation/</code> ·
+  self-contained HTML, no external assets
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# A saved tuning for the wave. Load it while the node runs:
+#   ros2 param load /param_waver tuned.yaml
+/param_waver:
+  ros__parameters:
+    wave_hz: 1.0
+    amplitude: 0.3

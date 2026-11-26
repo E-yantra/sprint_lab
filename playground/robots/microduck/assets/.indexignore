@@ -1,0 +1,14 @@
+# Added by e-Yugma Playground (not part of Pollen's folder): files the app does not download.
+# Onshape part metadata, not used by MuJoCo.
+*.part
+# Meshes robot_allcollisions.xml does not reference (used by other variants).
+# Remove a line when an exercise uses a variant that needs that mesh.
+ankle_l_v1.stl
+ankle_r_v1.stl
+left_upper_leg.stl
+right_upper_leg.stl
+rim.stl
+roller_blade.stl
+tire.stl
+trunk_shell_left.stl
+trunk_shell_right.stl

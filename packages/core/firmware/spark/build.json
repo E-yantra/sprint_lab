@@ -1,0 +1,38 @@
+{
+  "sources": [
+    "src/avr_core.c",
+    "src/board.c",
+    "src/net.c",
+    "src/sim_thread.c",
+    "src/arduino.c",
+    "cores/Print.cpp",
+    "cores/Stream.cpp",
+    "cores/HardwareSerial.cpp",
+    "cores/WString.cpp",
+    "cores/WMath.cpp",
+    "cores/main.cpp",
+    "libraries/Wire/Wire.cpp",
+    "libraries/SPI/SPI.cpp",
+    "libraries/ssd1306/Adafruit_GFX.cpp",
+    "libraries/ssd1306/Adafruit_SSD1306.cpp",
+    "libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp"
+  ],
+  "main": "cores/main.cpp",
+  "include": [
+    "cores",
+    "libraries/Wire",
+    "libraries/SPI",
+    "libraries/ssd1306",
+    "libraries/Adafruit_NeoPixel"
+  ],
+  "runtimeInclude": [
+    "src"
+  ],
+  "defines": [
+    "F_CPU=16000000L",
+    "ARDUINO=10819",
+    "ARDUINO_AVR_UNO",
+    "ARDUINO_ARCH_AVR",
+    "__AVR_ATmega328P__"
+  ]
+}

@@ -1,0 +1,106 @@
+<!--
+  An Arduino Uno and a half-size breadboard on a desk (eLSI-Sprint Task 0).
+  Wiring (src/firmware/uno.ts reads the geoms by name):
+    D8..D11 (PB0..PB3) -> 220 ohm -> LED -> GND    led_d8 (red), led_d9 (yellow), led_d10 (green), led_d11 (blue)
+    D13 (PB5)          -> the Uno's own L LED       led_d13 (amber SMD LED on the board)
+    D4..D7 (PD4..PD7)  -> push button -> GND        btn_d4 .. btn_d7 (use the pins' internal pull-ups)
+  A simple model built from primitives for this simulator (not Arduino's CAD);
+  sizes follow the Uno R3 (68.6 x 53.3 mm) and a 400-point breadboard (82 x 55 mm).
+-->
+<mujoco model="uno_breadboard">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.001"/>
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="-90" elevation="-60"/>
+    <headlight ambient="0.5 0.5 0.5" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+    <map znear="0.002" zfar="10"/>
+  </visual>
+  <default>
+    <default class="vis">
+      <geom contype="0" conaffinity="0" group="2" mass="0"/>
+    </default>
+  </default>
+  <asset>
+    <texture name="desk_tex" type="2d" builtin="checker" width="256" height="256" rgb1="0.55 0.42 0.3" rgb2="0.52 0.4 0.28" mark="none"/>
+    <material name="desk" texture="desk_tex" texrepeat="6 6" specular="0.1"/>
+    <material name="uno_pcb" rgba="0.0 0.45 0.55 1" specular="0.3"/>
+    <material name="header" rgba="0.05 0.05 0.05 1"/>
+    <material name="metal" rgba="0.78 0.78 0.8 1" specular="0.8"/>
+    <material name="chip" rgba="0.08 0.08 0.09 1"/>
+    <material name="breadboard" rgba="0.95 0.95 0.92 1" specular="0.05"/>
+    <material name="rail_blue" rgba="0.15 0.3 0.85 1"/>
+    <material name="led_red" rgba="0.75 0.08 0.08 0.95"/>
+    <material name="led_yellow" rgba="0.8 0.7 0.05 0.95"/>
+    <material name="led_green" rgba="0.08 0.65 0.15 0.95"/>
+    <material name="led_blue" rgba="0.1 0.25 0.85 0.95"/>
+    <material name="led_amber" rgba="0.95 0.55 0.1 1"/>
+    <material name="btn_base" rgba="0.15 0.15 0.15 1"/>
+    <material name="btn_cap" rgba="0.1 0.1 0.1 1"/>
+    <material name="resistor" rgba="0.82 0.72 0.55 1"/>
+  </asset>
+  <worldbody>
+    <light name="lamp" pos="0 -0.1 0.6" dir="0 0.15 -1" directional="true" diffuse="0.5 0.5 0.5"/>
+    <geom name="desk" type="plane" size="0.3 0.2 0.01" material="desk"/>
+    <camera name="top" pos="0.005 -0.005 0.28" xyaxes="1 0 0 0 1 0"/>
+
+    <!-- Arduino Uno R3 -->
+    <geom name="uno_pcb" type="box" size="0.0343 0.02665 0.0008" pos="-0.045 0 0.0068" material="uno_pcb"/>
+    <geom class="vis" type="box" size="0.002 0.002 0.003" pos="-0.077 0.022 0.003" material="metal"/>
+    <geom class="vis" type="box" size="0.002 0.002 0.003" pos="-0.013 0.022 0.003" material="metal"/>
+    <geom class="vis" type="box" size="0.002 0.002 0.003" pos="-0.077 -0.022 0.003" material="metal"/>
+    <geom class="vis" type="box" size="0.002 0.002 0.003" pos="-0.013 -0.022 0.003" material="metal"/>
+    <geom name="usb" class="vis" type="box" size="0.008 0.006 0.0055" pos="-0.0805 0.008 0.0131" material="metal"/>
+    <geom name="power_jack" class="vis" type="box" size="0.007 0.0045 0.0055" pos="-0.0795 -0.017 0.0131" material="header"/>
+    <geom name="atmega328p" class="vis" type="box" size="0.0175 0.0037 0.002" pos="-0.035 -0.012 0.0096" material="chip"/>
+    <geom name="crystal" class="vis" type="box" size="0.0055 0.002 0.0015" pos="-0.055 0.002 0.0091" material="metal"/>
+    <!-- digital header D0..D13 along the top edge, analog/power along the bottom -->
+    <geom name="header_digital" class="vis" type="box" size="0.021 0.0013 0.0043" pos="-0.032 0.0245 0.0119" material="header"/>
+    <geom name="header_analog" class="vis" type="box" size="0.018 0.0013 0.0043" pos="-0.040 -0.0245 0.0119" material="header"/>
+    <!-- the L LED, wired to D13 on the board itself -->
+    <geom name="led_d13" class="vis" type="box" size="0.0022 0.0014 0.0008" pos="-0.050 0.016 0.0084" material="led_amber"/>
+
+    <!-- half-size breadboard: power rails top and bottom, two halves of terminal strips -->
+    <geom name="breadboard" type="box" size="0.041 0.0275 0.0045" pos="0.047 0 0.0045" material="breadboard"/>
+    <geom class="vis" type="box" size="0.038 0.0003 0.0001" pos="0.047 0.0255 0.0091" material="rail_blue"/>
+    <geom class="vis" type="box" size="0.038 0.0003 0.0001" pos="0.047 -0.0255 0.0091" material="rail_blue"/>
+    <geom class="vis" type="box" size="0.038 0.0008 0.0001" pos="0.047 0 0.0091" rgba="0.82 0.82 0.78 1"/>
+
+    <!-- LEDs on PB0..PB3 (D8..D11), each with a 220 ohm resistor to the GND rail -->
+    <geom name="led_d8"  class="vis" type="capsule" size="0.0025 0.002" pos="0.022 0.012 0.0135" material="led_red"/>
+    <geom name="led_d9"  class="vis" type="capsule" size="0.0025 0.002" pos="0.036 0.012 0.0135" material="led_yellow"/>
+    <geom name="led_d10" class="vis" type="capsule" size="0.0025 0.002" pos="0.050 0.012 0.0135" material="led_green"/>
+    <geom name="led_d11" class="vis" type="capsule" size="0.0025 0.002" pos="0.064 0.012 0.0135" material="led_blue"/>
+    <geom class="vis" type="capsule" fromto="0.022 0.0175 0.0095 0.022 0.0245 0.0095" size="0.0009" material="resistor"/>
+    <geom class="vis" type="capsule" fromto="0.036 0.0175 0.0095 0.036 0.0245 0.0095" size="0.0009" material="resistor"/>
+    <geom class="vis" type="capsule" fromto="0.050 0.0175 0.0095 0.050 0.0245 0.0095" size="0.0009" material="resistor"/>
+    <geom class="vis" type="capsule" fromto="0.064 0.0175 0.0095 0.064 0.0245 0.0095" size="0.0009" material="resistor"/>
+
+    <!-- push buttons on PD4..PD7 (D4..D7) to GND -->
+    <geom name="btn_base_d4" class="vis" type="box" size="0.003 0.003 0.0018" pos="0.022 -0.012 0.0108" material="btn_base"/>
+    <geom name="btn_base_d5" class="vis" type="box" size="0.003 0.003 0.0018" pos="0.036 -0.012 0.0108" material="btn_base"/>
+    <geom name="btn_base_d6" class="vis" type="box" size="0.003 0.003 0.0018" pos="0.050 -0.012 0.0108" material="btn_base"/>
+    <geom name="btn_base_d7" class="vis" type="box" size="0.003 0.003 0.0018" pos="0.064 -0.012 0.0108" material="btn_base"/>
+    <geom name="btn_d4" class="vis" type="cylinder" size="0.0017 0.0009" pos="0.022 -0.012 0.0135" material="btn_cap"/>
+    <geom name="btn_d5" class="vis" type="cylinder" size="0.0017 0.0009" pos="0.036 -0.012 0.0135" material="btn_cap"/>
+    <geom name="btn_d6" class="vis" type="cylinder" size="0.0017 0.0009" pos="0.050 -0.012 0.0135" material="btn_cap"/>
+    <geom name="btn_d7" class="vis" type="cylinder" size="0.0017 0.0009" pos="0.064 -0.012 0.0135" material="btn_cap"/>
+
+    <!-- jumper wires from the Uno's digital header (D4..D11) to the breadboard -->
+    <geom class="vis" type="capsule" fromto="-0.0243 0.0245 0.0165 0.022 0.007 0.0095" size="0.0007" rgba="0.8 0.1 0.1 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0218 0.0245 0.0165 0.036 0.007 0.0095" size="0.0007" rgba="0.85 0.75 0.1 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0192 0.0245 0.0165 0.050 0.007 0.0095" size="0.0007" rgba="0.1 0.6 0.15 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0167 0.0245 0.0165 0.064 0.007 0.0095" size="0.0007" rgba="0.1 0.3 0.85 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0349 0.0245 0.0165 0.022 -0.007 0.0095" size="0.0007" rgba="0.95 0.5 0.1 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0324 0.0245 0.0165 0.036 -0.007 0.0095" size="0.0007" rgba="0.6 0.2 0.7 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0298 0.0245 0.0165 0.050 -0.007 0.0095" size="0.0007" rgba="0.5 0.5 0.5 1"/>
+    <geom class="vis" type="capsule" fromto="-0.0273 0.0245 0.0165 0.064 -0.007 0.0095" size="0.0007" rgba="0.95 0.95 0.95 1"/>
+    <!-- GND to both blue rails (LED resistors on the top one, buttons on the bottom one) -->
+    <geom class="vis" type="capsule" fromto="-0.0420 -0.0245 0.0165 0.010 -0.0255 0.0095" size="0.0007" rgba="0.05 0.05 0.05 1"/>
+    <geom class="vis" type="capsule" fromto="0.086 -0.0255 0.0095 0.086 0.0255 0.0095" size="0.0007" rgba="0.05 0.05 0.05 1"/>
+    <!-- each button's other leg to the bottom GND rail -->
+    <geom class="vis" type="capsule" fromto="0.024 -0.015 0.0095 0.024 -0.0255 0.0095" size="0.0005" rgba="0.05 0.05 0.05 1"/>
+    <geom class="vis" type="capsule" fromto="0.038 -0.015 0.0095 0.038 -0.0255 0.0095" size="0.0005" rgba="0.05 0.05 0.05 1"/>
+    <geom class="vis" type="capsule" fromto="0.052 -0.015 0.0095 0.052 -0.0255 0.0095" size="0.0005" rgba="0.05 0.05 0.05 1"/>
+    <geom class="vis" type="capsule" fromto="0.066 -0.015 0.0095 0.066 -0.0255 0.0095" size="0.0005" rgba="0.05 0.05 0.05 1"/>
+  </worldbody>
+</mujoco>

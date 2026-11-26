@@ -1,0 +1,31 @@
+{
+  "name": "eyantra_mat",
+  "description": "e-Yantra square arena mat (8 x 8 ft) for Task 2A: one road START -> END, every other branch and the red zones painted over",
+  "floorSize": [
+    2.4384,
+    2.4384
+  ],
+  "start": [
+    -0.9198,
+    -0.876,
+    1.5707963267948966
+  ],
+  "floorImage": "floor.png",
+  "floorValue": 0.5511552287581699,
+  "aruco": {
+    "dictionary": "DICT_4X4_50",
+    "id": 4,
+    "size": 0.05,
+    "height": 0.075
+  },
+  "endBox": {
+    "centre": [
+      0.904,
+      -0.783
+    ],
+    "size": [
+      0.26,
+      0.27
+    ]
+  }
+}

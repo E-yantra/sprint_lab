@@ -1,0 +1,29 @@
+name: site-check
+# Builds the eLSI-Sprint-2 competition site (competition/) and checks that nothing private is in
+# it: no grader code or data, reference solutions, arena generator, other themes or broken links
+# (scripts/elsi/check-site.mjs). It deploys nothing: pages.yml publishes the site to GitHub Pages and
+# the infra team can deploy the same build elsewhere (see docs/grading-portal-handoff.md).
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:competition

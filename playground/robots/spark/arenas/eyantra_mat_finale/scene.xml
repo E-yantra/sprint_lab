@@ -1,0 +1,162 @@
+<mujoco model="spark_eyantra_mat_finale">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="2"/>
+  <size memory="20M"/>
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="-120" elevation="-35"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+    <map znear="0.005" zfar="50"/>
+  </visual>
+  <default>
+    <default class="vis">
+      <geom contype="0" conaffinity="0" group="2" mass="0"/>
+    </default>
+    <geom solref="0.004 1" solimp="0.95 0.99 0.001"/>
+  </default>
+  <asset>
+    <texture name="floor_tex" type="2d" file="floor.png"/>
+    <material name="floor" texture="floor_tex" texrepeat="1 1" specular="0.05" reflectance="0"/>
+    <material name="wall" rgba="0.9 0.88 0.82 1"/>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.55 0.65 0.8" rgb2="0.15 0.18 0.25" width="256" height="256"/>
+
+    <mesh name="base_board" vertex="-0.02500 -0.03100 -0.00080 0.02500 -0.03100 -0.00080 0.02500 -0.04214 -0.00080 0.02942 -0.03919 -0.00080 0.03349 -0.03577 -0.00080 0.03717 -0.03193 -0.00080 0.04041 -0.02771 -0.00080 0.04318 -0.02317 -0.00080 0.04543 -0.01836 -0.00080 0.04821 -0.01948 -0.00080 0.04986 -0.01477 -0.00080 0.05104 -0.00992 -0.00080 0.05176 -0.00498 -0.00080 0.05200 0.00000 -0.00080 0.05176 0.00498 -0.00080 0.05104 0.00992 -0.00080 0.04986 0.01477 -0.00080 0.04821 0.01948 -0.00080 0.04543 0.01836 -0.00080 0.04318 0.02317 -0.00080 0.04041 0.02771 -0.00080 0.03717 0.03193 -0.00080 0.03349 0.03577 -0.00080 0.02942 0.03919 -0.00080 0.02500 0.04214 -0.00080 0.02500 0.03100 -0.00080 -0.02500 0.03100 -0.00080 -0.02500 0.04214 -0.00080 -0.02942 0.03919 -0.00080 -0.03349 0.03577 -0.00080 -0.03717 0.03193 -0.00080 -0.04041 0.02771 -0.00080 -0.04318 0.02317 -0.00080 -0.04543 0.01836 -0.00080 -0.04729 0.01910 -0.00080 -0.04890 0.01448 -0.00080 -0.05006 0.00973 -0.00080 -0.05077 0.00489 -0.00080 -0.05100 0.00000 -0.00080 -0.05077 -0.00489 -0.00080 -0.05006 -0.00973 -0.00080 -0.04890 -0.01448 -0.00080 -0.04729 -0.01910 -0.00080 -0.04543 -0.01836 -0.00080 -0.04318 -0.02317 -0.00080 -0.04041 -0.02771 -0.00080 -0.03717 -0.03193 -0.00080 -0.03349 -0.03577 -0.00080 -0.02942 -0.03919 -0.00080 -0.02500 -0.04214 -0.00080 -0.02500 -0.03100 0.00080 0.02500 -0.03100 0.00080 0.02500 -0.04214 0.00080 0.02942 -0.03919 0.00080 0.03349 -0.03577 0.00080 0.03717 -0.03193 0.00080 0.04041 -0.02771 0.00080 0.04318 -0.02317 0.00080 0.04543 -0.01836 0.00080 0.04821 -0.01948 0.00080 0.04986 -0.01477 0.00080 0.05104 -0.00992 0.00080 0.05176 -0.00498 0.00080 0.05200 0.00000 0.00080 0.05176 0.00498 0.00080 0.05104 0.00992 0.00080 0.04986 0.01477 0.00080 0.04821 0.01948 0.00080 0.04543 0.01836 0.00080 0.04318 0.02317 0.00080 0.04041 0.02771 0.00080 0.03717 0.03193 0.00080 0.03349 0.03577 0.00080 0.02942 0.03919 0.00080 0.02500 0.04214 0.00080 0.02500 0.03100 0.00080 -0.02500 0.03100 0.00080 -0.02500 0.04214 0.00080 -0.02942 0.03919 0.00080 -0.03349 0.03577 0.00080 -0.03717 0.03193 0.00080 -0.04041 0.02771 0.00080 -0.04318 0.02317 0.00080 -0.04543 0.01836 0.00080 -0.04729 0.01910 0.00080 -0.04890 0.01448 0.00080 -0.05006 0.00973 0.00080 -0.05077 0.00489 0.00080 -0.05100 0.00000 0.00080 -0.05077 -0.00489 0.00080 -0.05006 -0.00973 0.00080 -0.04890 -0.01448 0.00080 -0.04729 -0.01910 0.00080 -0.04543 -0.01836 0.00080 -0.04318 -0.02317 0.00080 -0.04041 -0.02771 0.00080 -0.03717 -0.03193 0.00080 -0.03349 -0.03577 0.00080 -0.02942 -0.03919 0.00080 -0.02500 -0.04214 0.00080" face="51 52 53 3 2 1 51 53 54 4 3 1 51 54 55 5 4 1 51 55 56 6 5 1 50 51 56 6 1 0 50 56 57 7 6 0 50 57 58 8 7 0 58 59 60 10 9 8 50 58 60 10 8 0 50 60 61 11 10 0 50 61 62 12 11 0 50 62 63 13 12 0 50 63 64 14 13 0 50 64 65 15 14 0 50 65 66 16 15 0 50 66 67 17 16 0 50 67 68 18 17 0 50 68 69 19 18 0 50 69 70 20 19 0 50 70 71 21 20 0 50 71 72 22 21 0 72 73 74 24 23 22 72 74 75 25 24 22 50 72 75 25 22 0 50 75 76 26 25 0 76 77 78 28 27 26 50 76 78 28 26 0 99 50 78 28 0 49 99 78 79 29 28 49 99 79 80 30 29 49 99 80 81 31 30 49 99 81 82 32 31 49 99 82 83 33 32 49 99 83 84 34 33 49 99 84 85 35 34 49 99 85 86 36 35 49 99 86 87 37 36 49 99 87 88 38 37 49 99 88 89 39 38 49 99 89 90 40 39 49 90 91 92 42 41 40 90 92 93 43 42 40 99 90 93 43 40 49 99 93 94 44 43 49 99 94 95 45 44 49 99 95 96 46 45 49 99 96 97 47 46 49 97 98 99 49 48 47 0 1 51 0 51 50 1 2 52 1 52 51 2 3 53 2 53 52 3 4 54 3 54 53 4 5 55 4 55 54 5 6 56 5 56 55 6 7 57 6 57 56 7 8 58 7 58 57 8 9 59 8 59 58 9 10 60 9 60 59 10 11 61 10 61 60 11 12 62 11 62 61 12 13 63 12 63 62 13 14 64 13 64 63 14 15 65 14 65 64 15 16 66 15 66 65 16 17 67 16 67 66 17 18 68 17 68 67 18 19 69 18 69 68 19 20 70 19 70 69 20 21 71 20 71 70 21 22 72 21 72 71 22 23 73 22 73 72 23 24 74 23 74 73 24 25 75 24 75 74 25 26 76 25 76 75 26 27 77 26 77 76 27 28 78 27 78 77 28 29 79 28 79 78 29 30 80 29 80 79 30 31 81 30 81 80 31 32 82 31 82 81 32 33 83 32 83 82 33 34 84 33 84 83 34 35 85 34 85 84 35 36 86 35 86 85 36 37 87 36 87 86 37 38 88 37 88 87 38 39 89 38 89 88 39 40 90 39 90 89 40 41 91 40 91 90 41 42 92 41 92 91 42 43 93 42 93 92 43 44 94 43 94 93 44 45 95 44 95 94 45 46 96 45 96 95 46 47 97 46 97 96 47 48 98 47 98 97 48 49 99 48 99 98 49 0 50 49 50 99"/>
+    <material name="pcb" rgba="0.08 0.33 0.62 1" specular="0.3"/>
+    <material name="pcb_sonar" rgba="0.1 0.35 0.7 1"/>
+    <material name="pcb_uno" rgba="0.0 0.45 0.55 1"/>
+    <material name="rubber" rgba="0.08 0.08 0.08 1" specular="0.05"/>
+    <material name="black" rgba="0.05 0.05 0.06 1"/>
+    <material name="brass" rgba="0.8 0.65 0.3 1" specular="0.6"/>
+    <material name="steel" rgba="0.75 0.77 0.8 1" specular="0.9" shininess="0.8"/>
+    <material name="obst_left_led" rgba="0.3 0.05 0.05 1"/>
+    <material name="obst_right_led" rgba="0.3 0.05 0.05 1"/>
+    <material name="led0" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led1" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led2" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led3" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <texture name="aruco_tex" type="2d" file="aruco_4.png"/>
+    <material name="aruco" texture="aruco_tex" specular="0.05"/>
+    <mesh name="aruco_plate" vertex="-0.03333 0.03333 0.00040 0.03333 0.03333 0.00040 0.03333 -0.03333 0.00040 -0.03333 -0.03333 0.00040 -0.03333 0.03333 -0.00040 0.03333 0.03333 -0.00040 0.03333 -0.03333 -0.00040 -0.03333 -0.03333 -0.00040" face="0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 1 2 6 1 6 5 2 3 7 2 7 6 3 0 4 3 4 7" texcoord="0 0 1 0 1 1 0 1 0 0 1 0 1 1 0 1"/>
+  </asset>
+  <worldbody>
+    <light name="sun" pos="0.3 -0.5 3" dir="-0.1 0.15 -1" directional="true" diffuse="0.6 0.6 0.6" castshadow="true"/>
+    <geom name="floor" type="plane" size="1.2192 1.2192 0.05" material="floor" group="1" friction="1 0.001 0.0001"/>
+    <camera name="top" pos="0 0 3.54" xyaxes="1 0 0 0 1 0"/>
+
+    <geom name="wall_n" type="box" size="1.2392 0.01 0.04" pos="0 1.2292 0.04" material="wall"/>
+    <geom name="wall_s" type="box" size="1.2392 0.01 0.04" pos="0 -1.2292 0.04" material="wall"/>
+    <geom name="wall_e" type="box" size="0.01 1.2192 0.04" pos="1.2292 0 0.04" material="wall"/>
+    <geom name="wall_w" type="box" size="0.01 1.2192 0.04" pos="-1.2292 0 0.04" material="wall"/>
+
+
+    <!-- Finale: fixed red boxes on the red striped zones -->
+    <geom name="box_A" type="box" size="0.0995 0.0660 0.0500" pos="-0.9190 0.8860 0.0500" rgba="0.85 0.1 0.12 1" friction="0.6 0.01 0.001"/>
+    <geom name="box_B" type="box" size="0.0680 0.1005 0.0500" pos="0.8870 0.9170 0.0500" rgba="0.85 0.1 0.12 1" friction="0.6 0.01 0.001"/>
+    <geom name="box_C" type="box" size="0.1000 0.0660 0.0500" pos="0.6190 -0.0360 0.0500" rgba="0.85 0.1 0.12 1" friction="0.6 0.01 0.001"/>
+
+    <body name="spark" pos="-0.9198 -0.876 0.0005" quat="0.707107 0 0 0.707107">
+      <freejoint name="spark"/>
+      <camera name="follow" mode="trackcom" pos="-0.45 0 0.32" xyaxes="0 -1 0 0.55 0 0.83"/>
+      <camera name="onboard" pos="0.02 0 0.09" xyaxes="0 -1 0 0.3 0 1"/>
+      <!-- Spark base board -->
+      <geom name="base" type="mesh" mesh="base_board" pos="0 0 0.0258" material="pcb" mass="0.030" group="2"/>
+      <!-- N20 gear motors + brackets under the board -->
+      <geom class="vis" type="cylinder" size="0.006 0.0115" pos="0 0.0195 0.021" euler="90 0 0" mass="0.011" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.006 0.0115" pos="0 -0.0195 0.021" euler="90 0 0" mass="0.011" material="brass"/>
+      <geom class="vis" type="box" size="0.0065 0.009 0.0025" pos="0 0.022 0.022500000000000003" rgba="0.95 0.95 0.95 1"/>
+      <geom class="vis" type="box" size="0.0065 0.009 0.0025" pos="0 -0.022 0.022500000000000003" rgba="0.95 0.95 0.95 1"/>
+      <geom type="sphere" size="0.006" pos="0.047 0 0.006" mass="0.006" rgba="0 0 0 0"
+            condim="1" priority="1" friction="0 0 0" group="3"/>
+      <geom type="sphere" size="0.006" pos="-0.046 0 0.006" mass="0.006" rgba="0 0 0 0"
+            condim="1" priority="1" friction="0 0 0" group="3"/>
+      <!-- 5-channel line sensor (ITR20001/T) + obstacle pots, underneath -->
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.028 0.0235" material="black"/>
+      <site name="ir1" pos="0.039 0.028 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.014 0.0235" material="black"/>
+      <site name="ir2" pos="0.039 0.014 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.0 0.0235" material="black"/>
+      <site name="ir3" pos="0.039 0.0 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 -0.014 0.0235" material="black"/>
+      <site name="ir4" pos="0.039 -0.014 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 -0.028 0.0235" material="black"/>
+      <site name="ir5" pos="0.039 -0.028 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0035 0.0035 0.002" pos="0.030 0.034 0.023" rgba="0.2 0.4 0.9 1"/>
+      <geom class="vis" type="box" size="0.0035 0.0035 0.002" pos="0.030 -0.034 0.023" rgba="0.2 0.4 0.9 1"/>
+      <!-- WS2812B RGB LEDs (LED1..LED4) under the rear edge -->
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.034 -0.036 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led0" class="vis" type="sphere" size="0.0022" pos="-0.034 -0.036 0.023200000000000002" material="led0"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.046 -0.017 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led1" class="vis" type="sphere" size="0.0022" pos="-0.046 -0.017 0.023200000000000002" material="led1"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.046 0.018 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led2" class="vis" type="sphere" size="0.0022" pos="-0.046 0.018 0.023200000000000002" material="led2"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.034 0.035 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led3" class="vis" type="sphere" size="0.0022" pos="-0.034 0.035 0.023200000000000002" material="led3"/>
+      <!-- ST188 obstacle sensors + their indicator LEDs -->
+      <body name="obst_left" pos="0.044 0.021 0.0285" quat="0.991445 0 0 0.130526">
+        <geom class="vis" type="box" size="0.003 0.0055 0.0025" material="black"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 0.0025 0" euler="0 90 0" rgba="0.1 0.1 0.12 1"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 -0.0025 0" euler="0 90 0" rgba="0.3 0.3 0.35 1"/>
+        <site name="obst_left" pos="0.004 0 0" size="0.001" group="4"/>
+      </body>
+      <body name="obst_right" pos="0.044 -0.021 0.0285" quat="0.991445 0 0 -0.130526">
+        <geom class="vis" type="box" size="0.003 0.0055 0.0025" material="black"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 0.0025 0" euler="0 90 0" rgba="0.1 0.1 0.12 1"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 -0.0025 0" euler="0 90 0" rgba="0.3 0.3 0.35 1"/>
+        <site name="obst_right" pos="0.004 0 0" size="0.001" group="4"/>
+      </body>
+      <geom name="obst_left_led" class="vis" type="box" size="0.0012 0.0008 0.0005" pos="0.037 0.012 0.027100000000000003" material="obst_left_led"/>
+      <geom name="obst_right_led" class="vis" type="box" size="0.0012 0.0008 0.0005" pos="0.037 -0.012 0.027100000000000003" material="obst_right_led"/>
+      <!-- 2 x 14500 battery holder -->
+      <geom class="vis" type="box" size="0.028 0.017 0.0085" pos="-0.014 0 0.0351" mass="0.075" material="black"/>
+      <geom class="vis" type="cylinder" size="0.007 0.024" pos="-0.014 0.0078 0.0356" euler="0 90 0" rgba="0.15 0.45 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.007 0.024" pos="-0.014 -0.0078 0.0356" euler="0 90 0" rgba="0.15 0.45 0.2 1"/>
+      <!-- HC-SR04 ultrasonic module on the front header -->
+      <geom name="sonar_pcb" type="box" size="0.0008 0.0225 0.010" pos="0.036 0 0.041" material="pcb_sonar" mass="0.009" group="2"/>
+      <geom class="vis" type="cylinder" size="0.008 0.006" pos="0.043 0.013 0.041" euler="0 90 0" material="steel"/>
+      <geom class="vis" type="cylinder" size="0.008 0.006" pos="0.043 -0.013 0.041" euler="0 90 0" material="steel"/>
+      <geom class="vis" type="cylinder" size="0.0055 0.0005" pos="0.0492 0.013 0.041" euler="0 90 0" rgba="0.2 0.2 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.0055 0.0005" pos="0.0492 -0.013 0.041" euler="0 90 0" rgba="0.2 0.2 0.2 1"/>
+      <site name="sonar" pos="0.049 0.0 0.041" size="0.002" group="4"/>
+      <!-- standoffs, Arduino UNO, Spark board -->
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="0.03 0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="0.03 -0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="-0.028 0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="-0.028 -0.042 0.0433" material="brass"/>
+      <geom class="vis" type="box" size="0.034 0.0265 0.0008" pos="-0.004 0 0.048" mass="0.025" material="pcb_uno"/>
+      <geom class="vis" type="box" size="0.008 0.006 0.0055" pos="-0.034 0.012 0.043" rgba="0.75 0.75 0.75 1"/>
+      <geom name="top" type="cylinder" size="0.050 0.0008" pos="0 0 0.0608" material="pcb" mass="0.030" group="2"/>
+      <geom class="vis" type="box" size="0.0095 0.0135 0.0008" pos="0.022 0 0.0624" material="black"/>
+      <!-- ArUco DICT_4X4_50 ID 4 (5 cm) on a mast, for an overhead camera -->
+      <geom name="aruco_mast" class="vis" type="cylinder" size="0.003 0.0067" pos="0 0 0.0683" rgba="0.75 0.77 0.8 1"/>
+      <geom name="aruco" class="vis" type="mesh" mesh="aruco_plate" pos="0 0 0.0754" material="aruco"/>
+      <geom name="oled" class="vis" type="box" size="0.0055 0.0110 0.0002" pos="0.023 0 0.0633" rgba="0.02 0.02 0.03 1"/>
+      <geom class="vis" type="box" size="0.004 0.004 0.002" pos="0.020 -0.030 0.0636" rgba="0.2 0.2 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.0015 0.003" pos="0.020 -0.030 0.0676" rgba="0.1 0.1 0.1 1"/>
+      <geom class="vis" type="cylinder" size="0.0045 0.0025" pos="0.020 0.030 0.0641" material="black"/>
+      <geom class="vis" type="box" size="0.002 0.003 0.0035" pos="-0.028 -0.036 0.0651" material="black"/>
+      <geom class="vis" type="sphere" size="0.0018" pos="-0.0265 -0.036 0.0656" rgba="0.1 0.1 0.1 1"/>
+      <body name="left_wheel" pos="0 0.0405 0.021">
+        <joint name="left_wheel" type="hinge" axis="0 1 0" damping="0.00002" frictionloss="0.003" armature="0.00004"/>
+        <!-- tyre: ellipsoid collision shape = one contact point, like a deformable rubber tyre -->
+        <geom name="left_wheel_tyre" type="ellipsoid" size="0.021 0.0095 0.021" mass="0.012"
+              friction="1.0 0.001 0.0001" condim="3" rgba="0 0 0 0" group="3"/>
+        <geom class="vis" type="cylinder" size="0.021 0.0095" euler="90 0 0" material="rubber"/>
+        <geom class="vis" type="cylinder" size="0.012 0.01" euler="90 0 0" rgba="0.95 0.95 0.95 1"/>
+        <geom class="vis" type="box" size="0.013 0.0005 0.002" pos="0 0.0103 0" rgba="0.6 0.6 0.6 1"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.0405 0.021">
+        <joint name="right_wheel" type="hinge" axis="0 1 0" damping="0.00002" frictionloss="0.003" armature="0.00004"/>
+        <!-- tyre: ellipsoid collision shape = one contact point, like a deformable rubber tyre -->
+        <geom name="right_wheel_tyre" type="ellipsoid" size="0.021 0.0095 0.021" mass="0.012"
+              friction="1.0 0.001 0.0001" condim="3" rgba="0 0 0 0" group="3"/>
+        <geom class="vis" type="cylinder" size="0.021 0.0095" euler="90 0 0" material="rubber"/>
+        <geom class="vis" type="cylinder" size="0.012 0.01" euler="90 0 0" rgba="0.95 0.95 0.95 1"/>
+        <geom class="vis" type="box" size="0.013 0.0005 0.002" pos="0 -0.0103 0" rgba="0.6 0.6 0.6 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_motor" joint="left_wheel" ctrlrange="-0.2 0.2"/>
+    <motor name="right_motor" joint="right_wheel" ctrlrange="-0.2 0.2"/>
+  </actuator>
+</mujoco>

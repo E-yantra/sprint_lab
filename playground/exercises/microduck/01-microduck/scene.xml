@@ -1,0 +1,4 @@
+<mujoco model="microduck">
+  <option timestep="0.005"/>
+  <include file="microduck_scene.xml"/>
+</mujoco>

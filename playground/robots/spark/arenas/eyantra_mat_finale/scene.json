@@ -1,0 +1,64 @@
+{
+  "name": "eyantra_mat_finale",
+  "description": "e-Yantra arena mat with fixed 10 cm red boxes on its three red zones (Task 2B)",
+  "floorSize": [
+    2.4384,
+    2.4384
+  ],
+  "start": [
+    -0.9198,
+    -0.876,
+    1.5707963267948966
+  ],
+  "floorImage": "floor.png",
+  "floorValue": 0.5511552287581699,
+  "aruco": {
+    "dictionary": "DICT_4X4_50",
+    "id": 4,
+    "size": 0.05,
+    "height": 0.075
+  },
+  "endBox": {
+    "centre": [
+      0.904,
+      -0.783
+    ],
+    "size": [
+      0.26,
+      0.27
+    ]
+  },
+  "redZones": {
+    "A": {
+      "centre": [
+        -0.919,
+        0.886
+      ],
+      "size": [
+        0.199,
+        0.132
+      ]
+    },
+    "B": {
+      "centre": [
+        0.887,
+        0.917
+      ],
+      "size": [
+        0.136,
+        0.201
+      ]
+    },
+    "C": {
+      "centre": [
+        0.619,
+        -0.036
+      ],
+      "size": [
+        0.2,
+        0.132
+      ]
+    }
+  },
+  "boxHeight": 0.1
+}

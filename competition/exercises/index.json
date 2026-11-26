@@ -1,0 +1,41 @@
+[
+  {
+    "id": "start/00-save-your-code",
+    "title": "Start here: save your code with Git & GitHub",
+    "theme": "Start here"
+  },
+  {
+    "id": "task1/00-overview",
+    "title": "Task 1: Overview",
+    "theme": "Task 1"
+  },
+  {
+    "id": "task1/1a-figure-eight",
+    "title": "Task 1A: Figure of eight with PWM",
+    "theme": "Task 1",
+    "firmware": true
+  },
+  {
+    "id": "task1/1b-line-sensors",
+    "title": "Task 1B: Reading the line sensors (ADC)",
+    "theme": "Task 1",
+    "firmware": true
+  },
+  {
+    "id": "task2/00-overview",
+    "title": "Task 2: Overview",
+    "theme": "Task 2"
+  },
+  {
+    "id": "task2/2a-line-following",
+    "title": "Task 2A: Line following with PID",
+    "theme": "Task 2",
+    "firmware": true
+  },
+  {
+    "id": "task2/2b-obstacles",
+    "title": "Task 2B: Line following with obstacles",
+    "theme": "Task 2",
+    "firmware": true
+  }
+]

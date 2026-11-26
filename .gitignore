@@ -1,0 +1,12 @@
+node_modules/
+dist/
+packages/core/public/vendor/
+test-results/
+*.log
+.superpowers/
+playground/exercises/index.json
+playground/robots/**/files.json
+playground/robots/**/*.gz
+packages/core/tests/fixtures/content/exercises/index.json
+__pycache__/
+/build/

@@ -1,0 +1,36 @@
+{
+  "name": "open_floor",
+  "description": "plain 3 x 3 m floor with a see-through figure of eight to drive (Task 1A)",
+  "floorSize": [
+    3.0,
+    3.0
+  ],
+  "start": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "floorImage": null,
+  "floorValue": 0.8,
+  "aruco": {
+    "dictionary": "DICT_4X4_50",
+    "id": 4,
+    "size": 0.05,
+    "height": 0.075
+  },
+  "eight": {
+    "radius": 0.25,
+    "band": 0.15,
+    "centres": [
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        -0.25
+      ]
+    ],
+    "first": "anticlockwise (left)"
+  }
+}

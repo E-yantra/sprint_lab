@@ -1,0 +1,59 @@
+# ROS 2 interfaces of the simulated SO-101, and of the real-arm node that will
+# follow it (separate spec). ROS 2 Lyrical. The simulator is tested against this
+# file (tests/unit/ros/contract.test.ts); change both together.
+distro: lyrical
+joints: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper]
+
+topics:
+  /joint_states:
+    type: sensor_msgs/msg/JointState
+    rate_hz: 50
+    note: all 6 joints; position (rad), velocity (rad/s), effort (actuator force)
+  /arm_controller/joint_trajectory:
+    type: trajectory_msgs/msg/JointTrajectory
+    note: same controller as the action, without feedback
+  /rosout:
+    type: rcl_interfaces/msg/Log
+  /clock:
+    type: rosgraph_msgs/msg/Clock
+    sim_only: true
+  # One /sim/<body>/pose per named free body, frame "world", 30 Hz.
+  #
+  # The Tidy-Up Time scene (shared by all nine sessions) has four named
+  # blocks in a row, so each colour gets its own pose topic. Every session
+  # includes the same scene, so all of them expose all four.
+  /sim/red_cube/pose:
+    type: geometry_msgs/msg/PoseStamped
+    rate_hz: 30
+    sim_only: true
+    exercises: [lerobot-so101/01-meet-your-tidy-bot, lerobot-so101/02-helping-hand, lerobot-so101/03-where-is-my-hand, lerobot-so101/04-reach-for-the-red-block, lerobot-so101/05-the-chatterbox, lerobot-so101/06-first-toy-in-the-box, lerobot-so101/07-ask-the-bot, lerobot-so101/08-bedtime-cleanup, lerobot-so101/09-room-inspection]
+  /sim/green_cube/pose:
+    type: geometry_msgs/msg/PoseStamped
+    rate_hz: 30
+    sim_only: true
+    exercises: [lerobot-so101/01-meet-your-tidy-bot, lerobot-so101/02-helping-hand, lerobot-so101/03-where-is-my-hand, lerobot-so101/04-reach-for-the-red-block, lerobot-so101/05-the-chatterbox, lerobot-so101/06-first-toy-in-the-box, lerobot-so101/07-ask-the-bot, lerobot-so101/08-bedtime-cleanup, lerobot-so101/09-room-inspection]
+  /sim/blue_cube/pose:
+    type: geometry_msgs/msg/PoseStamped
+    rate_hz: 30
+    sim_only: true
+    exercises: [lerobot-so101/01-meet-your-tidy-bot, lerobot-so101/02-helping-hand, lerobot-so101/03-where-is-my-hand, lerobot-so101/04-reach-for-the-red-block, lerobot-so101/05-the-chatterbox, lerobot-so101/06-first-toy-in-the-box, lerobot-so101/07-ask-the-bot, lerobot-so101/08-bedtime-cleanup, lerobot-so101/09-room-inspection]
+  /sim/yellow_cube/pose:
+    type: geometry_msgs/msg/PoseStamped
+    rate_hz: 30
+    sim_only: true
+    exercises: [lerobot-so101/01-meet-your-tidy-bot, lerobot-so101/02-helping-hand, lerobot-so101/03-where-is-my-hand, lerobot-so101/04-reach-for-the-red-block, lerobot-so101/05-the-chatterbox, lerobot-so101/06-first-toy-in-the-box, lerobot-so101/07-ask-the-bot, lerobot-so101/08-bedtime-cleanup, lerobot-so101/09-room-inspection]
+
+services:
+  /sim/reset:
+    type: std_srvs/srv/Trigger
+    sim_only: true
+    note: same as the Reset button; aborts active goals
+
+actions:
+  /arm_controller/follow_joint_trajectory:
+    type: control_msgs/action/FollowJointTrajectory
+    joints: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+  /gripper_controller/gripper_cmd:
+    type: control_msgs/action/ParallelGripperCommand
+    joint: gripper
+    note: "command is a JointState: name [gripper], position [rad]"

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>e-Yugma Playground</title>
+    <meta name="description" content="e-Yugma Playground by e-Yantra: Youth-centric Upskilling through Guided Mentorship and Automation." />
+    <link rel="icon" type="image/png" href="./brand/e-yugma-icon.png" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="explorer-open" class="explorer-open" type="button" aria-label="Show the Explorer">☰</button>
+      <span class="brand" title="e-Yugma: Youth-centric Upskilling through Guided Mentorship and Automation, by e-Yantra">
+        <img class="brand-mark" src="./brand/e-yugma-mark.png" alt="" width="28" height="28" />
+        <strong>e-Yugma Playground</strong>
+      </span>
+      <h1 id="title" class="title"></h1>
+    </header>
+    <main id="workbench" class="workbench">
+      <aside id="explorer" class="explorer" aria-label="Explorer">
+        <button id="explorer-reopen" class="explorer-reopen" type="button" title="Show the Explorer" aria-label="Show the Explorer">»</button>
+        <div class="explorer-body">
+          <div class="explorer-head">
+            <span>EXPLORER</span>
+            <button id="explorer-toggle" type="button" title="Hide the Explorer" aria-label="Hide the Explorer">«</button>
+          </div>
+          <section class="explorer-section">
+            <h2 id="exercises-heading">EXERCISES</h2>
+            <div id="exercise-list" aria-labelledby="exercises-heading"></div>
+            <div class="explorer-actions">
+              <details id="open-menu" class="open-menu">
+                <summary id="open-button" class="file-btn">Open</summary>
+                <div class="open-choices">
+                  <label class="file-btn">.zip file<input id="open-zip" type="file" accept=".zip" hidden /></label>
+                  <label class="file-btn">Folder<input id="open-folder" type="file" webkitdirectory hidden /></label>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="explorer-section">
+            <h2 id="files-heading">FILES</h2>
+            <ul id="file-list" aria-labelledby="files-heading"></ul>
+          </section>
+          <section class="explorer-section">
+            <h2 id="mycode-heading">MY CODE</h2>
+            <div id="my-code" aria-labelledby="mycode-heading"></div>
+          </section>
+        </div>
+      </aside>
+      <div id="explorer-handle" class="split-handle split-x"></div>
+      <section id="middle" class="middle">
+        <div id="editor-slot" class="editor-slot"></div>
+        <div id="terminal-handle" class="split-handle split-y"></div>
+        <div id="terminal-slot" class="terminal-slot"></div>
+      </section>
+      <div id="right-handle" class="split-handle split-x"></div>
+      <section id="right" class="right">
+        <section class="stage">
+          <div id="view-host" class="view-host">
+            <canvas id="viewport"></canvas>
+            <button id="popout-view" class="popout-btn" type="button">Undock</button>
+            <div id="sim-clock" class="sim-clock" role="timer" aria-label="Simulation time" title="Simulation time: the robot's own clock (millis() / 1000). It runs slower than real time when the computer is busy, but the robot does exactly the same.">Sim time 0.0 s</div>
+          </div>
+        </section>
+        <div id="joints-handle" class="split-handle split-y"></div>
+        <aside id="joints" class="joints" aria-label="Joints and readouts">
+          <div id="joint-controls"></div>
+          <div id="readouts" class="readouts"></div>
+          <!-- C exercises: the serial monitor takes the controls pane's place. -->
+          <div id="serial-slot" class="serial-slot"></div>
+        </aside>
+      </section>
+    </main>
+    <div id="loading" class="loading" hidden></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="drop-overlay" class="drop-overlay" hidden>Drop a scene folder or .zip to load it</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+[
+  "PROVENANCE.md",
+  "README.md",
+  "alpha_ground_pick.onnx",
+  "alpha_sitstand.onnx",
+  "alpha_stand.onnx",
+  "alpha_walking.onnx",
+  "ball_kick_left.onnx",
+  "ball_kick_right.onnx",
+  "manifest.json",
+  "roller.onnx",
+  "roller_crouch.onnx",
+  "roulade.onnx",
+  "velstand.onnx"
+]

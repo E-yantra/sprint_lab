@@ -1,0 +1,354 @@
+<mujoco model="spark_open_floor">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="2"/>
+  <size memory="20M"/>
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="-120" elevation="-35"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+    <map znear="0.005" zfar="50"/>
+  </visual>
+  <default>
+    <default class="vis">
+      <geom contype="0" conaffinity="0" group="2" mass="0"/>
+    </default>
+    <geom solref="0.004 1" solimp="0.95 0.99 0.001"/>
+  </default>
+  <asset>
+    <texture name="floor_tex" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.8 0.8 0.8" rgb2="0.72 0.72 0.72" mark="none"/>
+    <material name="floor" texture="floor_tex" texrepeat="12.0 12.0" specular="0.05"/>
+    <material name="wall" rgba="0.9 0.88 0.82 1"/>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.55 0.65 0.8" rgb2="0.15 0.18 0.25" width="256" height="256"/>
+
+    <mesh name="base_board" vertex="-0.02500 -0.03100 -0.00080 0.02500 -0.03100 -0.00080 0.02500 -0.04214 -0.00080 0.02942 -0.03919 -0.00080 0.03349 -0.03577 -0.00080 0.03717 -0.03193 -0.00080 0.04041 -0.02771 -0.00080 0.04318 -0.02317 -0.00080 0.04543 -0.01836 -0.00080 0.04821 -0.01948 -0.00080 0.04986 -0.01477 -0.00080 0.05104 -0.00992 -0.00080 0.05176 -0.00498 -0.00080 0.05200 0.00000 -0.00080 0.05176 0.00498 -0.00080 0.05104 0.00992 -0.00080 0.04986 0.01477 -0.00080 0.04821 0.01948 -0.00080 0.04543 0.01836 -0.00080 0.04318 0.02317 -0.00080 0.04041 0.02771 -0.00080 0.03717 0.03193 -0.00080 0.03349 0.03577 -0.00080 0.02942 0.03919 -0.00080 0.02500 0.04214 -0.00080 0.02500 0.03100 -0.00080 -0.02500 0.03100 -0.00080 -0.02500 0.04214 -0.00080 -0.02942 0.03919 -0.00080 -0.03349 0.03577 -0.00080 -0.03717 0.03193 -0.00080 -0.04041 0.02771 -0.00080 -0.04318 0.02317 -0.00080 -0.04543 0.01836 -0.00080 -0.04729 0.01910 -0.00080 -0.04890 0.01448 -0.00080 -0.05006 0.00973 -0.00080 -0.05077 0.00489 -0.00080 -0.05100 0.00000 -0.00080 -0.05077 -0.00489 -0.00080 -0.05006 -0.00973 -0.00080 -0.04890 -0.01448 -0.00080 -0.04729 -0.01910 -0.00080 -0.04543 -0.01836 -0.00080 -0.04318 -0.02317 -0.00080 -0.04041 -0.02771 -0.00080 -0.03717 -0.03193 -0.00080 -0.03349 -0.03577 -0.00080 -0.02942 -0.03919 -0.00080 -0.02500 -0.04214 -0.00080 -0.02500 -0.03100 0.00080 0.02500 -0.03100 0.00080 0.02500 -0.04214 0.00080 0.02942 -0.03919 0.00080 0.03349 -0.03577 0.00080 0.03717 -0.03193 0.00080 0.04041 -0.02771 0.00080 0.04318 -0.02317 0.00080 0.04543 -0.01836 0.00080 0.04821 -0.01948 0.00080 0.04986 -0.01477 0.00080 0.05104 -0.00992 0.00080 0.05176 -0.00498 0.00080 0.05200 0.00000 0.00080 0.05176 0.00498 0.00080 0.05104 0.00992 0.00080 0.04986 0.01477 0.00080 0.04821 0.01948 0.00080 0.04543 0.01836 0.00080 0.04318 0.02317 0.00080 0.04041 0.02771 0.00080 0.03717 0.03193 0.00080 0.03349 0.03577 0.00080 0.02942 0.03919 0.00080 0.02500 0.04214 0.00080 0.02500 0.03100 0.00080 -0.02500 0.03100 0.00080 -0.02500 0.04214 0.00080 -0.02942 0.03919 0.00080 -0.03349 0.03577 0.00080 -0.03717 0.03193 0.00080 -0.04041 0.02771 0.00080 -0.04318 0.02317 0.00080 -0.04543 0.01836 0.00080 -0.04729 0.01910 0.00080 -0.04890 0.01448 0.00080 -0.05006 0.00973 0.00080 -0.05077 0.00489 0.00080 -0.05100 0.00000 0.00080 -0.05077 -0.00489 0.00080 -0.05006 -0.00973 0.00080 -0.04890 -0.01448 0.00080 -0.04729 -0.01910 0.00080 -0.04543 -0.01836 0.00080 -0.04318 -0.02317 0.00080 -0.04041 -0.02771 0.00080 -0.03717 -0.03193 0.00080 -0.03349 -0.03577 0.00080 -0.02942 -0.03919 0.00080 -0.02500 -0.04214 0.00080" face="51 52 53 3 2 1 51 53 54 4 3 1 51 54 55 5 4 1 51 55 56 6 5 1 50 51 56 6 1 0 50 56 57 7 6 0 50 57 58 8 7 0 58 59 60 10 9 8 50 58 60 10 8 0 50 60 61 11 10 0 50 61 62 12 11 0 50 62 63 13 12 0 50 63 64 14 13 0 50 64 65 15 14 0 50 65 66 16 15 0 50 66 67 17 16 0 50 67 68 18 17 0 50 68 69 19 18 0 50 69 70 20 19 0 50 70 71 21 20 0 50 71 72 22 21 0 72 73 74 24 23 22 72 74 75 25 24 22 50 72 75 25 22 0 50 75 76 26 25 0 76 77 78 28 27 26 50 76 78 28 26 0 99 50 78 28 0 49 99 78 79 29 28 49 99 79 80 30 29 49 99 80 81 31 30 49 99 81 82 32 31 49 99 82 83 33 32 49 99 83 84 34 33 49 99 84 85 35 34 49 99 85 86 36 35 49 99 86 87 37 36 49 99 87 88 38 37 49 99 88 89 39 38 49 99 89 90 40 39 49 90 91 92 42 41 40 90 92 93 43 42 40 99 90 93 43 40 49 99 93 94 44 43 49 99 94 95 45 44 49 99 95 96 46 45 49 99 96 97 47 46 49 97 98 99 49 48 47 0 1 51 0 51 50 1 2 52 1 52 51 2 3 53 2 53 52 3 4 54 3 54 53 4 5 55 4 55 54 5 6 56 5 56 55 6 7 57 6 57 56 7 8 58 7 58 57 8 9 59 8 59 58 9 10 60 9 60 59 10 11 61 10 61 60 11 12 62 11 62 61 12 13 63 12 63 62 13 14 64 13 64 63 14 15 65 14 65 64 15 16 66 15 66 65 16 17 67 16 67 66 17 18 68 17 68 67 18 19 69 18 69 68 19 20 70 19 70 69 20 21 71 20 71 70 21 22 72 21 72 71 22 23 73 22 73 72 23 24 74 23 74 73 24 25 75 24 75 74 25 26 76 25 76 75 26 27 77 26 77 76 27 28 78 27 78 77 28 29 79 28 79 78 29 30 80 29 80 79 30 31 81 30 81 80 31 32 82 31 82 81 32 33 83 32 83 82 33 34 84 33 84 83 34 35 85 34 85 84 35 36 86 35 86 85 36 37 87 36 87 86 37 38 88 37 88 87 38 39 89 38 89 88 39 40 90 39 90 89 40 41 91 40 91 90 41 42 92 41 92 91 42 43 93 42 93 92 43 44 94 43 94 93 44 45 95 44 95 94 45 46 96 45 96 95 46 47 97 46 97 96 47 48 98 47 98 97 48 49 99 48 99 98 49 0 50 49 50 99"/>
+    <material name="pcb" rgba="0.08 0.33 0.62 1" specular="0.3"/>
+    <material name="pcb_sonar" rgba="0.1 0.35 0.7 1"/>
+    <material name="pcb_uno" rgba="0.0 0.45 0.55 1"/>
+    <material name="rubber" rgba="0.08 0.08 0.08 1" specular="0.05"/>
+    <material name="black" rgba="0.05 0.05 0.06 1"/>
+    <material name="brass" rgba="0.8 0.65 0.3 1" specular="0.6"/>
+    <material name="steel" rgba="0.75 0.77 0.8 1" specular="0.9" shininess="0.8"/>
+    <material name="obst_left_led" rgba="0.3 0.05 0.05 1"/>
+    <material name="obst_right_led" rgba="0.3 0.05 0.05 1"/>
+    <material name="led0" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led1" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led2" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <material name="led3" rgba="0.95 0.95 0.9 1" emission="0"/>
+    <texture name="aruco_tex" type="2d" file="aruco_4.png"/>
+    <material name="aruco" texture="aruco_tex" specular="0.05"/>
+    <mesh name="aruco_plate" vertex="-0.03333 0.03333 0.00040 0.03333 0.03333 0.00040 0.03333 -0.03333 0.00040 -0.03333 -0.03333 0.00040 -0.03333 0.03333 -0.00040 0.03333 0.03333 -0.00040 0.03333 -0.03333 -0.00040 -0.03333 -0.03333 -0.00040" face="0 3 2 0 2 1 4 5 6 4 6 7 0 1 5 0 5 4 1 2 6 1 6 5 2 3 7 2 7 6 3 0 4 3 4 7" texcoord="0 0 1 0 1 1 0 1 0 0 1 0 1 1 0 1"/>
+  </asset>
+  <worldbody>
+    <light name="sun" pos="0.3 -0.5 3" dir="-0.1 0.15 -1" directional="true" diffuse="0.6 0.6 0.6" castshadow="true"/>
+    <geom name="floor" type="plane" size="1.5000 1.5000 0.05" material="floor" group="1" friction="1 0.001 0.0001"/>
+    <camera name="top" pos="0 0 4.35" xyaxes="1 0 0 0 1 0"/>
+
+    <geom name="wall_n" type="box" size="1.5200 0.01 0.04" pos="0 1.5100 0.04" material="wall"/>
+    <geom name="wall_s" type="box" size="1.5200 0.01 0.04" pos="0 -1.5100 0.04" material="wall"/>
+    <geom name="wall_e" type="box" size="0.01 1.5000 0.04" pos="1.5100 0 0.04" material="wall"/>
+    <geom name="wall_w" type="box" size="0.01 1.5000 0.04" pos="-1.5100 0 0.04" material="wall"/>
+
+
+    <!-- Task 1A: the figure of eight (two 50 cm circles, 15 cm band); see-through, no collision -->
+    <geom name="eight_0_0" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2499 0.2582 0.004" euler="0 0 91.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_1" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2488 0.2745 0.004" euler="0 0 95.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_2" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2467 0.2907 0.004" euler="0 0 99.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_3" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2435 0.3068 0.004" euler="0 0 103.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_4" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2392 0.3226 0.004" euler="0 0 106.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_5" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2340 0.3381 0.004" euler="0 0 110.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_6" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2277 0.3532 0.004" euler="0 0 114.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_7" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2205 0.3678 0.004" euler="0 0 118.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_8" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2123 0.3820 0.004" euler="0 0 121.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_9" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2032 0.3956 0.004" euler="0 0 125.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_10" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1933 0.4086 0.004" euler="0 0 129.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_11" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1825 0.4209 0.004" euler="0 0 133.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_12" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1709 0.4325 0.004" euler="0 0 136.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_13" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1586 0.4433 0.004" euler="0 0 140.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_14" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1456 0.4532 0.004" euler="0 0 144.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_15" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1320 0.4623 0.004" euler="0 0 148.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_16" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1178 0.4705 0.004" euler="0 0 151.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_17" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1032 0.4777 0.004" euler="0 0 155.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_18" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0881 0.4840 0.004" euler="0 0 159.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_19" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0726 0.4892 0.004" euler="0 0 163.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_20" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0568 0.4935 0.004" euler="0 0 166.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_21" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0407 0.4967 0.004" euler="0 0 170.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_22" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0245 0.4988 0.004" euler="0 0 174.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_23" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0082 0.4999 0.004" euler="0 0 178.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_24" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0082 0.4999 0.004" euler="0 0 181.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_25" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0245 0.4988 0.004" euler="0 0 185.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_26" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0407 0.4967 0.004" euler="0 0 189.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_27" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0568 0.4935 0.004" euler="0 0 193.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_28" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0726 0.4892 0.004" euler="0 0 196.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_29" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0881 0.4840 0.004" euler="0 0 200.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_30" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1032 0.4777 0.004" euler="0 0 204.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_31" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1178 0.4705 0.004" euler="0 0 208.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_32" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1320 0.4623 0.004" euler="0 0 211.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_33" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1456 0.4532 0.004" euler="0 0 215.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_34" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1586 0.4433 0.004" euler="0 0 219.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_35" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1709 0.4325 0.004" euler="0 0 223.13" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_36" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1825 0.4209 0.004" euler="0 0 226.87" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_37" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1933 0.4086 0.004" euler="0 0 230.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_38" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2032 0.3956 0.004" euler="0 0 234.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_39" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2123 0.3820 0.004" euler="0 0 238.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_40" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2205 0.3678 0.004" euler="0 0 241.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_41" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2277 0.3532 0.004" euler="0 0 245.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_42" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2340 0.3381 0.004" euler="0 0 249.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_43" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2392 0.3226 0.004" euler="0 0 253.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_44" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2435 0.3068 0.004" euler="0 0 256.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_45" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2467 0.2907 0.004" euler="0 0 260.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_46" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2488 0.2745 0.004" euler="0 0 264.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_47" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2499 0.2582 0.004" euler="0 0 268.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_48" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2499 0.2418 0.004" euler="0 0 271.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_49" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2488 0.2255 0.004" euler="0 0 275.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_50" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2467 0.2093 0.004" euler="0 0 279.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_51" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2435 0.1932 0.004" euler="0 0 283.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_52" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2392 0.1774 0.004" euler="0 0 286.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_53" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2340 0.1619 0.004" euler="0 0 290.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_54" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2277 0.1468 0.004" euler="0 0 294.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_55" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2205 0.1322 0.004" euler="0 0 298.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_56" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2123 0.1180 0.004" euler="0 0 301.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_57" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2032 0.1044 0.004" euler="0 0 305.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_58" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1933 0.0914 0.004" euler="0 0 309.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_59" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1825 0.0791 0.004" euler="0 0 313.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_60" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1709 0.0675 0.004" euler="0 0 316.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_61" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1586 0.0567 0.004" euler="0 0 320.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_62" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1456 0.0468 0.004" euler="0 0 324.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_63" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1320 0.0377 0.004" euler="0 0 328.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_64" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1178 0.0295 0.004" euler="0 0 331.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_65" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1032 0.0223 0.004" euler="0 0 335.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_66" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0881 0.0160 0.004" euler="0 0 339.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_67" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0726 0.0108 0.004" euler="0 0 343.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_68" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0568 0.0065 0.004" euler="0 0 346.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_69" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0407 0.0033 0.004" euler="0 0 350.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_70" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0245 0.0012 0.004" euler="0 0 354.37" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_71" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0082 0.0001 0.004" euler="0 0 358.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_72" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0082 0.0001 0.004" euler="0 0 361.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_73" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0245 0.0012 0.004" euler="0 0 365.63" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_74" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0407 0.0033 0.004" euler="0 0 369.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_75" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0568 0.0065 0.004" euler="0 0 373.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_76" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0726 0.0108 0.004" euler="0 0 376.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_77" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0881 0.0160 0.004" euler="0 0 380.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_78" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1032 0.0223 0.004" euler="0 0 384.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_79" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1178 0.0295 0.004" euler="0 0 388.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_80" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1320 0.0377 0.004" euler="0 0 391.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_81" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1456 0.0468 0.004" euler="0 0 395.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_82" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1586 0.0567 0.004" euler="0 0 399.37" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_83" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1709 0.0675 0.004" euler="0 0 403.13" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_84" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1825 0.0791 0.004" euler="0 0 406.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_85" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1933 0.0914 0.004" euler="0 0 410.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_86" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2032 0.1044 0.004" euler="0 0 414.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_87" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2123 0.1180 0.004" euler="0 0 418.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_88" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2205 0.1322 0.004" euler="0 0 421.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_89" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2277 0.1468 0.004" euler="0 0 425.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_90" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2340 0.1619 0.004" euler="0 0 429.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_91" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2392 0.1774 0.004" euler="0 0 433.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_92" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2435 0.1932 0.004" euler="0 0 436.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_93" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2467 0.2093 0.004" euler="0 0 440.63" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_94" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2488 0.2255 0.004" euler="0 0 444.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_0_95" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2499 0.2418 0.004" euler="0 0 448.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_mark_0" class="vis" type="sphere" size="0.006" pos="0.0 0.25 0.006" rgba="0.15 0.85 0.45 0.5"/>
+    <geom name="eight_1_0" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2499 -0.2418 0.004" euler="0 0 91.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_1" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2488 -0.2255 0.004" euler="0 0 95.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_2" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2467 -0.2093 0.004" euler="0 0 99.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_3" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2435 -0.1932 0.004" euler="0 0 103.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_4" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2392 -0.1774 0.004" euler="0 0 106.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_5" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2340 -0.1619 0.004" euler="0 0 110.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_6" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2277 -0.1468 0.004" euler="0 0 114.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_7" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2205 -0.1322 0.004" euler="0 0 118.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_8" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2123 -0.1180 0.004" euler="0 0 121.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_9" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2032 -0.1044 0.004" euler="0 0 125.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_10" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1933 -0.0914 0.004" euler="0 0 129.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_11" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1825 -0.0791 0.004" euler="0 0 133.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_12" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1709 -0.0675 0.004" euler="0 0 136.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_13" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1586 -0.0567 0.004" euler="0 0 140.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_14" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1456 -0.0468 0.004" euler="0 0 144.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_15" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1320 -0.0377 0.004" euler="0 0 148.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_16" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1178 -0.0295 0.004" euler="0 0 151.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_17" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1032 -0.0223 0.004" euler="0 0 155.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_18" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0881 -0.0160 0.004" euler="0 0 159.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_19" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0726 -0.0108 0.004" euler="0 0 163.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_20" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0568 -0.0065 0.004" euler="0 0 166.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_21" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0407 -0.0033 0.004" euler="0 0 170.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_22" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0245 -0.0012 0.004" euler="0 0 174.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_23" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0082 -0.0001 0.004" euler="0 0 178.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_24" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0082 -0.0001 0.004" euler="0 0 181.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_25" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0245 -0.0012 0.004" euler="0 0 185.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_26" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0407 -0.0033 0.004" euler="0 0 189.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_27" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0568 -0.0065 0.004" euler="0 0 193.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_28" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0726 -0.0108 0.004" euler="0 0 196.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_29" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0881 -0.0160 0.004" euler="0 0 200.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_30" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1032 -0.0223 0.004" euler="0 0 204.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_31" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1178 -0.0295 0.004" euler="0 0 208.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_32" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1320 -0.0377 0.004" euler="0 0 211.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_33" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1456 -0.0468 0.004" euler="0 0 215.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_34" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1586 -0.0567 0.004" euler="0 0 219.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_35" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1709 -0.0675 0.004" euler="0 0 223.13" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_36" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1825 -0.0791 0.004" euler="0 0 226.87" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_37" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1933 -0.0914 0.004" euler="0 0 230.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_38" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2032 -0.1044 0.004" euler="0 0 234.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_39" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2123 -0.1180 0.004" euler="0 0 238.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_40" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2205 -0.1322 0.004" euler="0 0 241.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_41" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2277 -0.1468 0.004" euler="0 0 245.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_42" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2340 -0.1619 0.004" euler="0 0 249.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_43" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2392 -0.1774 0.004" euler="0 0 253.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_44" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2435 -0.1932 0.004" euler="0 0 256.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_45" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2467 -0.2093 0.004" euler="0 0 260.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_46" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2488 -0.2255 0.004" euler="0 0 264.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_47" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2499 -0.2418 0.004" euler="0 0 268.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_48" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2499 -0.2582 0.004" euler="0 0 271.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_49" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2488 -0.2745 0.004" euler="0 0 275.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_50" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2467 -0.2907 0.004" euler="0 0 279.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_51" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2435 -0.3068 0.004" euler="0 0 283.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_52" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2392 -0.3226 0.004" euler="0 0 286.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_53" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2340 -0.3381 0.004" euler="0 0 290.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_54" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2277 -0.3532 0.004" euler="0 0 294.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_55" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2205 -0.3678 0.004" euler="0 0 298.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_56" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2123 -0.3820 0.004" euler="0 0 301.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_57" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.2032 -0.3956 0.004" euler="0 0 305.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_58" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1933 -0.4086 0.004" euler="0 0 309.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_59" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1825 -0.4209 0.004" euler="0 0 313.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_60" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1709 -0.4325 0.004" euler="0 0 316.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_61" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1586 -0.4433 0.004" euler="0 0 320.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_62" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1456 -0.4532 0.004" euler="0 0 324.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_63" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1320 -0.4623 0.004" euler="0 0 328.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_64" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1178 -0.4705 0.004" euler="0 0 331.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_65" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.1032 -0.4777 0.004" euler="0 0 335.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_66" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0881 -0.4840 0.004" euler="0 0 339.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_67" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0726 -0.4892 0.004" euler="0 0 343.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_68" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0568 -0.4935 0.004" euler="0 0 346.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_69" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0407 -0.4967 0.004" euler="0 0 350.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_70" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0245 -0.4988 0.004" euler="0 0 354.37" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_71" class="vis" type="box" size="0.0086 0.0750 0.004" pos="-0.0082 -0.4999 0.004" euler="0 0 358.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_72" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0082 -0.4999 0.004" euler="0 0 361.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_73" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0245 -0.4988 0.004" euler="0 0 365.63" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_74" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0407 -0.4967 0.004" euler="0 0 369.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_75" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0568 -0.4935 0.004" euler="0 0 373.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_76" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0726 -0.4892 0.004" euler="0 0 376.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_77" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.0881 -0.4840 0.004" euler="0 0 380.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_78" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1032 -0.4777 0.004" euler="0 0 384.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_79" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1178 -0.4705 0.004" euler="0 0 388.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_80" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1320 -0.4623 0.004" euler="0 0 391.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_81" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1456 -0.4532 0.004" euler="0 0 395.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_82" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1586 -0.4433 0.004" euler="0 0 399.37" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_83" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1709 -0.4325 0.004" euler="0 0 403.13" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_84" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1825 -0.4209 0.004" euler="0 0 406.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_85" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.1933 -0.4086 0.004" euler="0 0 410.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_86" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2032 -0.3956 0.004" euler="0 0 414.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_87" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2123 -0.3820 0.004" euler="0 0 418.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_88" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2205 -0.3678 0.004" euler="0 0 421.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_89" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2277 -0.3532 0.004" euler="0 0 425.62" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_90" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2340 -0.3381 0.004" euler="0 0 429.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_91" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2392 -0.3226 0.004" euler="0 0 433.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_92" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2435 -0.3068 0.004" euler="0 0 436.88" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_93" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2467 -0.2907 0.004" euler="0 0 440.63" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_94" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2488 -0.2745 0.004" euler="0 0 444.38" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_1_95" class="vis" type="box" size="0.0086 0.0750 0.004" pos="0.2499 -0.2582 0.004" euler="0 0 448.12" rgba="0.15 0.85 0.45 0.22"/>
+    <geom name="eight_mark_1" class="vis" type="sphere" size="0.006" pos="0.0 -0.25 0.006" rgba="0.15 0.85 0.45 0.5"/>
+
+    <body name="spark" pos="0.0 0.0 0.0005" quat="1.000000 0 0 0.000000">
+      <freejoint name="spark"/>
+      <camera name="follow" mode="trackcom" pos="-0.45 0 0.32" xyaxes="0 -1 0 0.55 0 0.83"/>
+      <camera name="onboard" pos="0.02 0 0.09" xyaxes="0 -1 0 0.3 0 1"/>
+      <!-- Spark base board -->
+      <geom name="base" type="mesh" mesh="base_board" pos="0 0 0.0258" material="pcb" mass="0.030" group="2"/>
+      <!-- N20 gear motors + brackets under the board -->
+      <geom class="vis" type="cylinder" size="0.006 0.0115" pos="0 0.0195 0.021" euler="90 0 0" mass="0.011" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.006 0.0115" pos="0 -0.0195 0.021" euler="90 0 0" mass="0.011" material="brass"/>
+      <geom class="vis" type="box" size="0.0065 0.009 0.0025" pos="0 0.022 0.022500000000000003" rgba="0.95 0.95 0.95 1"/>
+      <geom class="vis" type="box" size="0.0065 0.009 0.0025" pos="0 -0.022 0.022500000000000003" rgba="0.95 0.95 0.95 1"/>
+      <geom type="sphere" size="0.006" pos="0.047 0 0.006" mass="0.006" rgba="0 0 0 0"
+            condim="1" priority="1" friction="0 0 0" group="3"/>
+      <geom type="sphere" size="0.006" pos="-0.046 0 0.006" mass="0.006" rgba="0 0 0 0"
+            condim="1" priority="1" friction="0 0 0" group="3"/>
+      <!-- 5-channel line sensor (ITR20001/T) + obstacle pots, underneath -->
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.028 0.0235" material="black"/>
+      <site name="ir1" pos="0.039 0.028 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.014 0.0235" material="black"/>
+      <site name="ir2" pos="0.039 0.014 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 0.0 0.0235" material="black"/>
+      <site name="ir3" pos="0.039 0.0 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 -0.014 0.0235" material="black"/>
+      <site name="ir4" pos="0.039 -0.014 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0025 0.0017 0.0015" pos="0.039 -0.028 0.0235" material="black"/>
+      <site name="ir5" pos="0.039 -0.028 0.021" size="0.0015" rgba="1 0 0 0.6" group="4"/>
+      <geom class="vis" type="box" size="0.0035 0.0035 0.002" pos="0.030 0.034 0.023" rgba="0.2 0.4 0.9 1"/>
+      <geom class="vis" type="box" size="0.0035 0.0035 0.002" pos="0.030 -0.034 0.023" rgba="0.2 0.4 0.9 1"/>
+      <!-- WS2812B RGB LEDs (LED1..LED4) under the rear edge -->
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.034 -0.036 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led0" class="vis" type="sphere" size="0.0022" pos="-0.034 -0.036 0.023200000000000002" material="led0"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.046 -0.017 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led1" class="vis" type="sphere" size="0.0022" pos="-0.046 -0.017 0.023200000000000002" material="led1"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.046 0.018 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led2" class="vis" type="sphere" size="0.0022" pos="-0.046 0.018 0.023200000000000002" material="led2"/>
+      <geom class="vis" type="box" size="0.0025 0.0025 0.0008" pos="-0.034 0.035 0.024200000000000003" rgba="0.95 0.95 0.9 1"/>
+      <geom name="led3" class="vis" type="sphere" size="0.0022" pos="-0.034 0.035 0.023200000000000002" material="led3"/>
+      <!-- ST188 obstacle sensors + their indicator LEDs -->
+      <body name="obst_left" pos="0.044 0.021 0.0285" quat="0.991445 0 0 0.130526">
+        <geom class="vis" type="box" size="0.003 0.0055 0.0025" material="black"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 0.0025 0" euler="0 90 0" rgba="0.1 0.1 0.12 1"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 -0.0025 0" euler="0 90 0" rgba="0.3 0.3 0.35 1"/>
+        <site name="obst_left" pos="0.004 0 0" size="0.001" group="4"/>
+      </body>
+      <body name="obst_right" pos="0.044 -0.021 0.0285" quat="0.991445 0 0 -0.130526">
+        <geom class="vis" type="box" size="0.003 0.0055 0.0025" material="black"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 0.0025 0" euler="0 90 0" rgba="0.1 0.1 0.12 1"/>
+        <geom class="vis" type="cylinder" size="0.0014 0.001" pos="0.003 -0.0025 0" euler="0 90 0" rgba="0.3 0.3 0.35 1"/>
+        <site name="obst_right" pos="0.004 0 0" size="0.001" group="4"/>
+      </body>
+      <geom name="obst_left_led" class="vis" type="box" size="0.0012 0.0008 0.0005" pos="0.037 0.012 0.027100000000000003" material="obst_left_led"/>
+      <geom name="obst_right_led" class="vis" type="box" size="0.0012 0.0008 0.0005" pos="0.037 -0.012 0.027100000000000003" material="obst_right_led"/>
+      <!-- 2 x 14500 battery holder -->
+      <geom class="vis" type="box" size="0.028 0.017 0.0085" pos="-0.014 0 0.0351" mass="0.075" material="black"/>
+      <geom class="vis" type="cylinder" size="0.007 0.024" pos="-0.014 0.0078 0.0356" euler="0 90 0" rgba="0.15 0.45 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.007 0.024" pos="-0.014 -0.0078 0.0356" euler="0 90 0" rgba="0.15 0.45 0.2 1"/>
+      <!-- HC-SR04 ultrasonic module on the front header -->
+      <geom name="sonar_pcb" type="box" size="0.0008 0.0225 0.010" pos="0.036 0 0.041" material="pcb_sonar" mass="0.009" group="2"/>
+      <geom class="vis" type="cylinder" size="0.008 0.006" pos="0.043 0.013 0.041" euler="0 90 0" material="steel"/>
+      <geom class="vis" type="cylinder" size="0.008 0.006" pos="0.043 -0.013 0.041" euler="0 90 0" material="steel"/>
+      <geom class="vis" type="cylinder" size="0.0055 0.0005" pos="0.0492 0.013 0.041" euler="0 90 0" rgba="0.2 0.2 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.0055 0.0005" pos="0.0492 -0.013 0.041" euler="0 90 0" rgba="0.2 0.2 0.2 1"/>
+      <site name="sonar" pos="0.049 0.0 0.041" size="0.002" group="4"/>
+      <!-- standoffs, Arduino UNO, Spark board -->
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="0.03 0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="0.03 -0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="-0.028 0.042 0.0433" material="brass"/>
+      <geom class="vis" type="cylinder" size="0.0018 0.0167" pos="-0.028 -0.042 0.0433" material="brass"/>
+      <geom class="vis" type="box" size="0.034 0.0265 0.0008" pos="-0.004 0 0.048" mass="0.025" material="pcb_uno"/>
+      <geom class="vis" type="box" size="0.008 0.006 0.0055" pos="-0.034 0.012 0.043" rgba="0.75 0.75 0.75 1"/>
+      <geom name="top" type="cylinder" size="0.050 0.0008" pos="0 0 0.0608" material="pcb" mass="0.030" group="2"/>
+      <geom class="vis" type="box" size="0.0095 0.0135 0.0008" pos="0.022 0 0.0624" material="black"/>
+      <!-- ArUco DICT_4X4_50 ID 4 (5 cm) on a mast, for an overhead camera -->
+      <geom name="aruco_mast" class="vis" type="cylinder" size="0.003 0.0067" pos="0 0 0.0683" rgba="0.75 0.77 0.8 1"/>
+      <geom name="aruco" class="vis" type="mesh" mesh="aruco_plate" pos="0 0 0.0754" material="aruco"/>
+      <geom name="oled" class="vis" type="box" size="0.0055 0.0110 0.0002" pos="0.023 0 0.0633" rgba="0.02 0.02 0.03 1"/>
+      <geom class="vis" type="box" size="0.004 0.004 0.002" pos="0.020 -0.030 0.0636" rgba="0.2 0.2 0.2 1"/>
+      <geom class="vis" type="cylinder" size="0.0015 0.003" pos="0.020 -0.030 0.0676" rgba="0.1 0.1 0.1 1"/>
+      <geom class="vis" type="cylinder" size="0.0045 0.0025" pos="0.020 0.030 0.0641" material="black"/>
+      <geom class="vis" type="box" size="0.002 0.003 0.0035" pos="-0.028 -0.036 0.0651" material="black"/>
+      <geom class="vis" type="sphere" size="0.0018" pos="-0.0265 -0.036 0.0656" rgba="0.1 0.1 0.1 1"/>
+      <body name="left_wheel" pos="0 0.0405 0.021">
+        <joint name="left_wheel" type="hinge" axis="0 1 0" damping="0.00002" frictionloss="0.003" armature="0.00004"/>
+        <!-- tyre: ellipsoid collision shape = one contact point, like a deformable rubber tyre -->
+        <geom name="left_wheel_tyre" type="ellipsoid" size="0.021 0.0095 0.021" mass="0.012"
+              friction="1.0 0.001 0.0001" condim="3" rgba="0 0 0 0" group="3"/>
+        <geom class="vis" type="cylinder" size="0.021 0.0095" euler="90 0 0" material="rubber"/>
+        <geom class="vis" type="cylinder" size="0.012 0.01" euler="90 0 0" rgba="0.95 0.95 0.95 1"/>
+        <geom class="vis" type="box" size="0.013 0.0005 0.002" pos="0 0.0103 0" rgba="0.6 0.6 0.6 1"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.0405 0.021">
+        <joint name="right_wheel" type="hinge" axis="0 1 0" damping="0.00002" frictionloss="0.003" armature="0.00004"/>
+        <!-- tyre: ellipsoid collision shape = one contact point, like a deformable rubber tyre -->
+        <geom name="right_wheel_tyre" type="ellipsoid" size="0.021 0.0095 0.021" mass="0.012"
+              friction="1.0 0.001 0.0001" condim="3" rgba="0 0 0 0" group="3"/>
+        <geom class="vis" type="cylinder" size="0.021 0.0095" euler="90 0 0" material="rubber"/>
+        <geom class="vis" type="cylinder" size="0.012 0.01" euler="90 0 0" rgba="0.95 0.95 0.95 1"/>
+        <geom class="vis" type="box" size="0.013 0.0005 0.002" pos="0 -0.0103 0" rgba="0.6 0.6 0.6 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_motor" joint="left_wheel" ctrlrange="-0.2 0.2"/>
+    <motor name="right_motor" joint="right_wheel" ctrlrange="-0.2 0.2"/>
+  </actuator>
+</mujoco>

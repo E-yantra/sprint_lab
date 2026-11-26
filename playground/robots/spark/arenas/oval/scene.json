@@ -1,0 +1,15 @@
+{
+  "name": "oval",
+  "description": "beginner line track: rounded rectangle",
+  "floorSize": [
+    2.0,
+    1.4
+  ],
+  "start": [
+    0.511120223984408,
+    -0.5530599047333861,
+    0.07853981633974744
+  ],
+  "floorImage": "floor.png",
+  "floorValue": 0.8946275115013123
+}

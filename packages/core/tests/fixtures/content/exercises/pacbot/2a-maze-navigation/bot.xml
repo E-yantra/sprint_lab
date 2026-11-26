@@ -1,0 +1,58 @@
+<mujoco model="pacbot_stand_in_bot">
+  <!-- Exercise-local copy: start pose baked in for the TASK2A scene
+       because the simulator does not apply keyframes on load. -->
+  <!-- STAND-IN differential-drive bot for the PacBot exercises, written for
+       this simulator because the theme repository does not publish a model
+       (Software/models/mujoco/scene.xml is still the placeholder) and the
+       maze ships encrypted inside task_1b_launch.
+
+       Matches the Task 1B interface from the theme docs:
+       - two driven wheels -> pacbot/wheel_vel {left, right} in rad/s
+       - four ToF rangefinders fl, fr, sl, sr (straight beams; the theme doc
+         still has a TODO on exact mounting angles)
+       - gyro + accelerometer -> pacbot/sensors gyro[3], accel[3]
+       Sensors are plain MuJoCo sensors; they exist in the model but the
+       browser UI does not display them yet (see exercise new-requirements). -->
+  <worldbody>
+    <body name="pacbot" pos="0.0000 0.0000 0.032">
+      <freejoint name="pacbot"/>
+      <!-- COM shifted rearward (battery pack) so the caster carries real
+           load; with a centred COM the bot balances on its axle and any
+           wheel spin-up reaction torque flips it over. -->
+      <inertial pos="-0.015 0 0" mass="0.3" diaginertia="0.00026 0.0005 0.0006"/>
+      <geom name="chassis" type="box" size="0.055 0.05 0.025" rgba="0.95 0.75 0.1 1" mass="0.3"/>
+      <geom name="caster" type="sphere" pos="-0.04 0 -0.022" size="0.008" rgba="0.3 0.3 0.3 1" mass="0.01"/>
+      <body name="left_wheel_body" pos="0 0.055 0">
+        <joint name="left_wheel" type="hinge" axis="0 1 0"/>
+        <geom name="left_wheel" type="cylinder" size="0.03 0.01" euler="90 0 0"
+          rgba="0.1 0.1 0.1 1" mass="0.02"/>
+      </body>
+      <body name="right_wheel_body" pos="0 -0.055 0">
+        <joint name="right_wheel" type="hinge" axis="0 1 0"/>
+        <geom name="right_wheel" type="cylinder" size="0.03 0.01" euler="90 0 0"
+          rgba="0.1 0.1 0.1 1" mass="0.02"/>
+      </body>
+      <!-- ToF mounts: forward pair on the front face, side pair ahead of the
+           rear axle. Beams run along the site +z axis. -->
+      <site name="tof_fl" pos="0.056 0.02 0.02" euler="0 90 0" size="0.004" rgba="1 0 0 0.4"/>
+      <site name="tof_fr" pos="0.056 -0.02 0.02" euler="0 90 0" size="0.004" rgba="1 0 0 0.4"/>
+      <site name="tof_sl" pos="0.02 0.052 0.02" euler="-90 0 0" size="0.004" rgba="0 0 1 0.4"/>
+      <site name="tof_sr" pos="0.02 -0.052 0.02" euler="90 0 0" size="0.004" rgba="0 0 1 0.4"/>
+      <site name="imu" pos="0 0 0.01" size="0.005" rgba="0 1 0 0.4"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="left_wheel" joint="left_wheel" kv="1" ctrlrange="-20 20" forcerange="-0.5 0.5"/>
+    <velocity name="right_wheel" joint="right_wheel" kv="1" ctrlrange="-20 20" forcerange="-0.5 0.5"/>
+  </actuator>
+
+  <sensor>
+    <rangefinder name="tof_fl" site="tof_fl"/>
+    <rangefinder name="tof_fr" site="tof_fr"/>
+    <rangefinder name="tof_sl" site="tof_sl"/>
+    <rangefinder name="tof_sr" site="tof_sr"/>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+  </sensor>
+</mujoco>

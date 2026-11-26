@@ -1,0 +1,15 @@
+{
+  "name": "line",
+  "description": "closed track with curves and an S-bend (default)",
+  "floorSize": [
+    2.4,
+    1.8
+  ],
+  "start": [
+    -0.287138900821968,
+    -0.6656640532554208,
+    0.02177706585156198
+  ],
+  "floorImage": "floor.png",
+  "floorValue": 0.89878910779953
+}

@@ -1,0 +1,7 @@
+<mujoco model="so101 tidy-up time">
+  <!-- Tidy-Up Time: every session includes the same tabletop world, so the
+       desk never changes — only what participants do with it. The arm's base
+       sits at the origin, exactly on the scene's so101_mount site. -->
+  <include file="so101.xml"/>
+  <include file="so101_tabletop.xml"/>
+</mujoco>

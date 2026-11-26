@@ -1,0 +1,5 @@
+{
+  "extends": "../packages/core/tsconfig.json",
+  // The app's entry declares window.simLab, which the browser tests use.
+  "include": ["tests", "*.config.ts", "../packages/core/src/main.ts"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "physical-ai-sim-lab",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "playground"
+  ],
+  "scripts": {
+    "index": "simlab index --content playground",
+    "dev": "npm run dev -w @simlab/playground",
+    "build": "npm run build -w @simlab/playground",
+    "serve:lan": "npm run serve:lan -w @simlab/playground",
+    "test": "npm run test:core && npm run test:playground",
+    "test:core": "npm test -w @simlab/core",
+    "test:playground": "npm test -w @simlab/playground",
+    "test:e2e": "npm run test:e2e -w @simlab/playground",
+    "test:affected": "node scripts/test-affected.mjs",
+    "typecheck": "npm run typecheck -w @simlab/core && npm run typecheck -w @simlab/playground",
+    "dev:competition": "simlab dev --content competition",
+    "build:competition": "simlab build --content competition --out dist",
+    "check:competition": "node scripts/elsi/check-site.mjs"
+  }
+}

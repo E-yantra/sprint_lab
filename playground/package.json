@@ -1,0 +1,23 @@
+{
+  "name": "@simlab/playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The exercises, robot models and guides the simulator serves, with their tests.",
+  "scripts": {
+    "dev": "simlab dev --content .",
+    "build": "simlab build --content . --out ../dist",
+    "serve:lan": "simlab build --content . --out ../dist && simlab preview --out ../dist --host 0.0.0.0 --port 8080",
+    "pretest": "simlab index --content .",
+    "test": "vitest run",
+    "test:quick": "vitest run tests/exercises",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@simlab/core": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0"
+  }
+}

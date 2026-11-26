@@ -1,0 +1,21 @@
+name: Bug
+description: Something broke or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: One or two lines is plenty. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How do we see it?
+      placeholder: "1. Open PacBot 2A  2. Click Run  3. ..."
+  - type: input
+    id: where
+    attributes:
+      label: Exercise and browser
+      placeholder: "PacBot 2A, Chrome 141 on Windows"
